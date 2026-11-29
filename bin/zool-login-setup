@@ -27,6 +27,28 @@ case "${1:-}" in
         systemctl enable getty@tty1.service >/dev/null 2>&1 || true
         mkdir -p "$(dirname "$DROPIN")"
         printf '[Service]\nExecStart=\nExecStart=-/sbin/agetty -o %s --noclear --autologin %s %%I $TERM\n' "'-p -f -- \\\\u'" "$2" > "$DROPIN"
-        echo "✓ سيُفتح سطح المكتب مباشرة للمستخدم $2" ;;
+
+        # تثبيت .zprofile الذي يبدأ Hyprland مباشرةً بعد تسجيل الدخول عبر getty
+        # نستخدم zsh (shell الافتراضي لزول) — نقرأ الملف من مجلد البناء إن وُجد، وإلا نكتبه مباشرةً
+        UHOME="$(eval echo "~$2")"
+        PROFILE_SRC="/usr/share/zool/skel/.zprofile"
+        PROFILE_DST="$UHOME/.zprofile"
+        if [ -f "$PROFILE_SRC" ]; then
+            install -o "$2" -g "$2" -m 644 "$PROFILE_SRC" "$PROFILE_DST"
+        elif [ ! -f "$PROFILE_DST" ]; then
+            cat > "$PROFILE_DST" << 'ZPROF'
+# ~/.zprofile — إقلاع سريع: Hyprland مباشرةً من tty1
+if [ "$(tty)" = "/dev/tty1" ] && [ -z "${WAYLAND_DISPLAY}" ] && [ -z "${DISPLAY}" ]; then
+    export XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=Hyprland
+    export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    export SDL_VIDEODRIVER=wayland QT_QPA_PLATFORM=wayland
+    if command -v start-hyprland >/dev/null 2>&1; then exec start-hyprland
+    else exec Hyprland; fi
+fi
+ZPROF
+            chown "$2:$2" "$PROFILE_DST"
+        fi
+
+        echo "✓ سيُفتح سطح المكتب مباشرة للمستخدم $2 (إقلاع سريع)" ;;
     *) sed -n '2,4p' "$0"; exit 1 ;;
 esac

@@ -26,6 +26,8 @@ mkdir -p "$DEST/airootfs/etc/skel" "$DEST/airootfs/usr/local"
 cp -a iso/. "$DEST/"
 cp -a etc/. "$DEST/airootfs/etc/"
 cp -a config "$DEST/airootfs/etc/skel/.config"
+# ملفات skel الإضافية (dotfiles في جذر المنزل مثل .zprofile)
+[ -d etc/skel ] && find etc/skel -maxdepth 1 ! -path etc/skel -exec cp -a {} "$DEST/airootfs/etc/skel/" \;
 cp -a share "$DEST/airootfs/usr/share"
 cp -a bin "$DEST/airootfs/usr/local/bin"
 mkdir -p "$DEST/airootfs/usr/share/zool"

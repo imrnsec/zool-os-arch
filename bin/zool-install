@@ -256,6 +256,9 @@ passwd -l root >/dev/null
 printf '%%wheel ALL=(ALL:ALL) ALL\n' >/etc/sudoers.d/10-zool-wheel
 chmod 440 /etc/sudoers.d/10-zool-wheel
 install -d -o "$USERNAME" -g "$USERNAME" "/home/$USERNAME/Pictures" "/home/$USERNAME/Downloads" "/home/$USERNAME/Documents"
+# نسخ .zprofile من الـ skel إن وُجد (يُستخدم لبدء Hyprland في وضع الإقلاع السريع)
+[ -f /usr/share/zool/skel/.zprofile ] && \
+    install -o "$USERNAME" -g "$USERNAME" -m 644 /usr/share/zool/skel/.zprofile "/home/$USERNAME/.zprofile"
 
 log "مفاتيح pacman"
 pacman-key --init >/dev/null 2>&1 && pacman-key --populate archlinux >/dev/null 2>&1 || true
