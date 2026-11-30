@@ -26,7 +26,13 @@ case "${1:-}" in
         systemctl unmask getty@tty1.service >/dev/null 2>&1 || true
         systemctl enable getty@tty1.service >/dev/null 2>&1 || true
         mkdir -p "$(dirname "$DROPIN")"
-        printf '[Service]\nExecStart=\nExecStart=-/sbin/agetty -o %s --noclear --autologin %s %%I $TERM\n' "'-p -f -- \\\\u'" "$2" > "$DROPIN"
+        # نكتب الملف بـ python3 لتجنب مشاكل تفسير zsh للأقواس في heredoc/printf
+        python3 -c "
+import sys
+user = sys.argv[1]
+content = '[Service]\nExecStart=\nExecStart=-/sbin/agetty --noclear --autologin ' + user + ' %I \$TERM\n'
+open('/etc/systemd/system/getty@tty1.service.d/autologin.conf', 'w').write(content)
+" "$2"
 
         # تثبيت .zprofile الذي يبدأ Hyprland مباشرةً بعد تسجيل الدخول عبر getty
         # نستخدم zsh (shell الافتراضي لزول) — نقرأ الملف من مجلد البناء إن وُجد، وإلا نكتبه مباشرةً
