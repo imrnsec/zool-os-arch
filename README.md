@@ -1,226 +1,161 @@
-<div align="center">
-
-<img src="docs/img/logo.png" width="180" alt="Zool OS">
-
 # Zool OS — زول
 
-**توزيعة لينكس سودانية خفيفة، مبنية على Arch Linux بسطح مكتب Hyprland**
+توزيعة لينكس سودانية خفيفة، مبنية على Arch Linux بسطح مكتب Hyprland.
 
-[![Download](https://img.shields.io/badge/تحميل-ISO-e8b04a?style=for-the-badge)](https://github.com/imrnsec/zool-os-arch/releases/latest)
-![Arch](https://img.shields.io/badge/Arch-Linux-1793d1?style=for-the-badge&logo=archlinux&logoColor=white)
-![Size](https://img.shields.io/badge/الحجم-1.9GB-d46a43?style=for-the-badge)
-
-<img src="docs/img/boot.png" width="640" alt="شاشة الإقلاع">
-
-</div>
-
----
+[![Download](https://img.shields.io/badge/تحميل-ISO-e8b04a)](https://github.com/imrnsec/zool-os-arch/releases/latest)
+![Arch](https://img.shields.io/badge/Arch-Linux-1793d1?logo=archlinux&logoColor=white)
+![Size](https://img.shields.io/badge/الحجم-1.9GB-d46a43)
 
 ## لماذا «زول»؟
 
-كلمة **«زول»** بالسودانية تعني «الشخص»، وهي أشهر كلمة تميّز السودانيين في أي مكان.
-سُمّي النظام بها ليعرف أي زول يصادفه في أي مكان في العالم أنه نظام سوداني. 🇸🇩
+كلمة «زول» بالسودانية تعني «الشخص»، وهي أشهر كلمة تميّز السودانيين في أي مكان. سُمّي النظام بها ليُعرَف فوراً كنظام سوداني.
 
-الهوية البصرية مستوحاة من **أهرامات مروي** و**شمس السودان** و**التقاء النيلين** (الأزرق والأبيض) عند المقرن.
-
----
+الهوية البصرية مستوحاة من أهرامات مروي وشمس السودان والتقاء النيلين (الأزرق والأبيض) عند المقرن.
 
 ## المميزات
 
-- 🪶 **خفيف:** ملف الـ ISO نحو **1.9GB** فقط.
-- 🎨 **هوية سودانية متكاملة:** ثيم GRUB خاص بزول ثم شعار زول المتحرك، وشريط علوي عائم بألوان هادئة.
-- 🌆 **ستة ثيمات سودانية** (`SUPER + T` أو `zool-theme set <اسم>`) تغيّر الألوان والخلفية معاً:
-  - **تراث** — أهرامات مروي والنيل، ألوان ليلية دافئة
-  - **خرطوم** — برج الكورنثيا وليل الخرطوم، ألوان نهارية وليلية
-  - **رمال مروي، ليل النيل، فجر كوش، أخضر الجزيرة** — مجموعة «النيل × كوش» الجديدة (فجر كوش ثيم فاتح، البقية داكنة)
-- 🧪 **شريط Quickshell تجريبي** يستبدل Waybar/Wofi/Mako تدريجياً: "جزيرة عائمة" علوية، إعدادات سريعة، مُشغِّل، قائمة طاقة، نظرة مساحات عمل، تقويم ووسائط وصينية، حافظة ورموز، ومركز إشعارات — كله خلف علم اختياري، انظر قسم «Quickshell (تجريبي)» أدناه.
-- 🔐 **شاشة دخول احترافية:** واجهة مقسومة — صورة سودانية في اليسار، لوح دخول كريمي في اليمين، مع تاريخ ووقت وأزرار طاقة.
-- 🕌 **أوقات الصلاة والتاريخ الهجري** في الشريط العلوي مع إشعار الأذان، تُحسب محلياً دون إنترنت (`zool-prayer`).
-- 🔤 **خط عربي مريح للقراءة:** IBM Plex Sans Arabic للواجهة، وReem Kufi للعناوين، وAmiri للنصوص.
-- ↔️ **عربي كامل من اليمين لليسار:** اختر العربية (`zool-language`) فتنقلب الواجهة والبرامج RTL.
-- 🖥️ **Zool Terminal:** طرفية زول الخاصة (فوق محرّك VTE) — العربية فيها متصلة ومن اليمين، والأوامر الإنجليزية من اليسار، بألوان الثيم.
-- 💿 **مثبّت رسومي بالعربية** (`zool-install`) ينقل النظام إلى القرص بخطوات بسيطة.
-- 🧭 **قائمة زول الهرمية** (`SUPER + Z`) على نمط Omarchy: التطبيقات · المظهر · أدوات · الإعداد · تثبيت · تحديث.
-- 📦 **تثبيت البرامج** (`zool-pkg-install` / `zool-pkg-aur-install`) ونسخة AUR عبر `yay`.
-- 🔄 **تحديث بلا إعادة تثبيت** (`zool-update`): يجلب آخر مميزات زول من GitHub.
-- 🔋 **للابتوب:** تنبيه البطارية، الضوء الليلي (`SUPER + N`)، وإيماءات لوحة اللمس.
-- ⚡ **مهيّأ للأجهزة الضعيفة:** ذاكرة مضغوطة zram وفك ترميز الفيديو بالعتاد.
-- 🌐 **تطبيقات الويب:** أضف أي موقع كتطبيق في القائمة.
-- 🛡️ **جدار ناري مفعّل** بعد التثبيت.
-- 🎬 **وسائط جاهزة:** ترميزات الفيديو والصوت، وقارئ PDF، وعارض صور، ومشغّل mpv.
+- **خفيف:** ملف الـ ISO نحو 1.9GB فقط.
+- **هوية سودانية متكاملة:** ثيم GRUB خاص، شعار متحرك عند الإقلاع، شريط علوي عائم بألوان هادئة.
+- **ستة ثيمات** (`SUPER + T` أو `zool-theme set <اسم>`) تغيّر الألوان والخلفية معاً: تراث، خرطوم، رمال مروي، ليل النيل، فجر كوش، أخضر الجزيرة.
+- **شريط Quickshell تجريبي** يستبدل Waybar/Wofi/Mako تدريجياً — تفصيل كامل في القسم أدناه.
+- **شاشة دخول مقسومة:** صورة الثيم الحالي في جهة، لوح دخول في الجهة الأخرى، مع الوقت وأزرار الطاقة.
+- **أوقات الصلاة والتاريخ الهجري** في الشريط العلوي مع إشعار الأذان، تُحسب محلياً بلا إنترنت (`zool-prayer`).
+- **خطوط عربية مدمجة:** IBM Plex Sans Arabic للواجهة، Reem Kufi للعناوين، Amiri للنصوص.
+- **عربي كامل من اليمين لليسار** عبر `zool-language`.
+- **Zool Terminal:** طرفية خاصة فوق محرّك VTE، بدعم مختلط للعربي والإنجليزي بالاتجاه الصحيح لكل منهما.
+- **مثبّت رسومي بالعربية** (`zool-install`).
+- **قائمة زول الهرمية** (`SUPER + Z`) على نمط Omarchy: التطبيقات، المظهر، أدوات، الإعداد، تثبيت، تحديث.
+- **تثبيت البرامج** من مستودعات Arch أو AUR (`zool-pkg-install`, `zool-pkg-aur-install`).
+- **تحديث بلا إعادة تثبيت** (`zool-update`).
+- **دعم اللابتوب:** تنبيه البطارية، الضوء الليلي، إيماءات لوحة اللمس.
+- **مهيّأ للأجهزة الضعيفة:** ذاكرة zram وفك ترميز فيديو بالعتاد.
+- **تطبيقات الويب:** إضافة أي موقع كتطبيق مستقل.
+- **جدار ناري مفعّل** بعد التثبيت.
+- **وسائط جاهزة:** ترميزات فيديو وصوت، قارئ PDF، عارض صور، مشغّل mpv.
 
----
+## الواجهة
 
-## 🖼️ لقطات الشاشة
+**الشريط العلوي (Waybar):** شريط عائم نصف شفاف بثلاثة ألوان فقط — رملي لوحدات الحالة، ذهبي للشعار ومساحة العمل النشطة ووقت الصلاة القريب، أحمر للتحذيرات الحرجة فقط.
 
-### شاشة الدخول — واجهة مقسومة
-<div align="center">
-<img src="themes/khartoum/backgrounds/0-corinthia-sunset.jpg" width="49%" alt="ثيم خرطوم — برج الكورنثيا">
-<img src="themes/turath/backgrounds/1-meroe-pyramids.jpg" width="49%" alt="ثيم تراث — أهرامات مروي">
-</div>
-
-<br>
-
-> شاشة الدخول: الجهة اليسرى تعرض صورة الثيم الحالي، والجهة اليمنى لوح دخول بخلفية كريمية دافئة مع تحية «مرحباً بك يا زول» والوقت وأزرار الطاقة.
-
-### ثيم تراث — Turath
-<div align="center">
-<img src="themes/turath/backgrounds/1-meroe-pyramids.jpg" width="31%" alt="أهرامات مروي">
-<img src="themes/turath/backgrounds/2-nubian-door.jpg" width="31%" alt="باب نوبي">
-<img src="themes/turath/backgrounds/3-nile-felucca.jpg" width="31%" alt="فلوكة على النيل">
-</div>
-
-### ثيم خرطوم — Khartoum
-<div align="center">
-<img src="themes/khartoum/backgrounds/0-corinthia-sunset.jpg" width="31%" alt="برج الكورنثيا — غروب">
-<img src="themes/khartoum/backgrounds/1-khartoum-day.jpg" width="31%" alt="الخرطوم نهاراً">
-<img src="themes/khartoum/backgrounds/2-khartoum-night.jpg" width="31%" alt="الخرطوم ليلاً">
-</div>
-
----
-
-## 🎨 الواجهة
-
-### الشريط العلوي — Waybar
-شريط عائم نصف شفاف بثلاثة ألوان فقط:
-- **رملي (sand):** كل وحدات الحالة (CPU، ذاكرة، صوت، شبكة، بطارية)
-- **ذهبي (gold):** الشعار «زول» ومساحة العمل النشطة والصلاة القريبة
-- **أحمر (red):** التحذيرات الحرجة فقط (انقطاع الشبكة، بطارية حرجة)
-
-**محتوى الشريط:**
 | اليسار | الوسط | اليمين |
 |---|---|---|
-| شعار «زول» · مساحات العمل · نوافذ مفتوحة | الوقت · التاريخ الهجري · وقت الصلاة | علبة النظام · لغة · CPU · RAM · صوت · شبكة · بطارية · طاقة |
+| الشعار، مساحات العمل، النوافذ المفتوحة | الوقت، التاريخ الهجري، وقت الصلاة | علبة النظام، اللغة، المعالج، الذاكرة، الصوت، الشبكة، البطارية، الطاقة |
 
-### قائمة التطبيقات — Wofi
-بطاقات شبكية (3 أعمدة) — الأيقونة فوق الاسم — تظهر الأيقونات بحجم 52×52 وتتلوّن عند التحديد بلون الذهبي من الثيم.
+**قائمة التطبيقات (Wofi):** بطاقات شبكية بثلاثة أعمدة، الأيقونة فوق الاسم، تتلوّن البطاقة المحدَّدة بلون الثيم الذهبي.
 
----
+## Quickshell (تجريبي)
 
-## 🧪 Quickshell (تجريبي)
+اتجاه بصري جديد ("النيل × كوش") يُبنى تدريجياً فوق [Quickshell](https://quickshell.outfoxxed.me) بدل Waybar/Wofi/Mako، بأيقونات [Phosphor](https://phosphoricons.com) مُضمَّنة في المستودع وألوان الثيم الحالي حيّة.
 
-اتجاه بصري جديد ("النيل × كوش") يُبنى تدريجياً فوق [Quickshell](https://quickshell.outfoxxed.me)
-بدل Waybar/Wofi/Mako، بأيقونات [Phosphor](https://phosphoricons.com) مُضمَّنة وألوان الثيم الحالي حيّة.
-**غير مُفعَّل افتراضياً وغير مُختبَر بعد على عتاد حقيقي** — جرّبه فقط إن كنت تقبل بعض الخلل المؤقت.
+غير مُفعَّل افتراضياً، وغير مُختبَر بعد على عتاد حقيقي. التفعيل اختياري ويرجع للنظام القديم فوراً عند الحاجة.
 
-**التفعيل:**
 ```bash
 yay -S quickshell-git     # مرة واحدة فقط
-zool-quickshell-toggle    # تفعيل / رجوع إلى Waybar+Mako فوراً
+zool-quickshell-toggle    # تفعيل، أو رجوع إلى Waybar+Mako
 ```
-أو من قائمة زول: **`SUPER + Z` → المظهر → الشريط الجديد Quickshell**.
 
-**الموجود حالياً** (كله في `config/quickshell/zool/`، خلف ملف `~/.config/zool/quickshell-enabled`):
+أو من قائمة زول: `SUPER + Z` → المظهر → الشريط الجديد Quickshell.
+
+المكوّنات الموجودة حالياً (كلها في `config/quickshell/zool/`):
 
 | المكوّن | المفتاح | البديل القديم |
 |---|---|---|
-| الشريط العلوي (الجزيرة العائمة) | — | Waybar |
+| الشريط العلوي | — | Waybar |
 | الإعدادات السريعة | `SUPER + S` | — |
 | المُشغِّل | `SUPER + Space` | Wofi |
 | قائمة الطاقة | `SUPER + Esc` | `zool-power` |
 | نظرة مساحات العمل | `SUPER + Tab` | — |
-| التقويم + الوسائط + الصينية | `SUPER + D` | — |
-| الحافظة + الرموز | `SUPER + C` | `zool-clipboard` |
-| مركز الإشعارات | `SUPER + A` | — (يحلّ محل Mako كاملاً عند التفعيل) |
+| التقويم والوسائط والصينية | `SUPER + D` | — |
+| الحافظة والرموز | `SUPER + C` | `zool-clipboard` |
+| مركز الإشعارات | `SUPER + A` | يحلّ محل Mako عند التفعيل |
 
-**لماذا بعض الأجزاء بقيت على القديم:** شاشة القفل تبقى عبر `hyprlock` (بروتوكول قفل حسّاس)،
-ولقطة الشاشة عبر `grim`/`slurp` — الاثنان يعملان تماماً ولا داعي لإعادة بنائهما في QML.
+شاشة القفل تبقى عبر `hyprlock`، ولقطة الشاشة عبر `grim`/`slurp`: كلاهما يعمل جيداً ولم يُعَد بناؤه.
 
----
+## التنزيل
 
-## 📥 التنزيل
+نزّل ملف الـ ISO من [Releases](https://github.com/imrnsec/zool-os-arch/releases/latest)، وتحقق من سلامته إن رغبت:
 
-1. افتح صفحة **[Releases](https://github.com/imrnsec/zool-os-arch/releases/latest)** ونزّل ملف `zoolos-….iso`.
-2. تحقق من سلامة الملف (اختياري):
-   ```bash
-   sha256sum -c zoolos-*.iso.sha256
-   ```
-
-## 🔥 كتابة النظام على فلاشة
-
-> ⚠️ **تنبيه:** هذه الخطوة تمسح كل ما على الفلاشة. تأكد من اسمها قبل البدء.
-
-**من لينكس:**
 ```bash
-lsblk                       # تعرّف على اسم الفلاشة، مثل /dev/sdX
+sha256sum -c zoolos-*.iso.sha256
+```
+
+## كتابة النظام على فلاشة
+
+هذه الخطوة تمسح كل ما على الفلاشة. تأكد من اسمها قبل البدء.
+
+من لينكس:
+```bash
+lsblk
 sudo dd if=zoolos-*.iso of=/dev/sdX bs=4M status=progress oflag=sync
 ```
 
-**من ويندوز:** استخدم [Rufus](https://rufus.ie) واختر وضع **DD Image** عند السؤال، أو [balenaEtcher](https://etcher.balena.io).
+من ويندوز: [Rufus](https://rufus.ie) بوضع DD Image، أو [balenaEtcher](https://etcher.balena.io).
 
-## 🚀 الإقلاع والتجربة
+## الإقلاع والتجربة
 
-1. أعد تشغيل الجهاز واضغط مفتاح قائمة الإقلاع (غالباً `F12` أو `F9` أو `Esc`).
-2. اختر الفلاشة. إن ظهر لها بندان فاختر الذي يحمل كلمة **UEFI** أو **EFI**.
-3. في GRUB اختر **Zool OS** (أو خيار *safe graphics* إن ظهرت شاشة سوداء).
-4. سيفتح النظام مباشرة (وضع حي) دون أن يغيّر شيئاً في جهازك.
+1. أعد تشغيل الجهاز واضغط مفتاح قائمة الإقلاع (عادة F12 أو F9 أو Esc).
+2. اختر الفلاشة؛ إن ظهر لها بندان فاختر الذي يحمل UEFI أو EFI.
+3. في GRUB اختر Zool OS (أو خيار safe graphics إن ظهرت شاشة سوداء).
+4. يفتح النظام مباشرة في وضع حي دون تغيير أي شيء في الجهاز.
 
-## 💿 التثبيت على القرص
+## التثبيت على القرص
 
-> ⚠️ **التثبيت يمسح القرص المختار بالكامل.** انسخ ملفاتك المهمة قبل أن تبدأ.
+التثبيت يمسح القرص المختار بالكامل. انسخ ملفاتك المهمة أولاً.
 
-1. من النظام الحي اضغط **`SUPER + Z`** ثم اختر **تثبيت زول**.
-2. اختر القرص الهدف، ثم أدخل اسم المستخدم واسم الجهاز وكلمة المرور والمنطقة الزمنية.
-3. اختر هل تريد **الدخول التلقائي** (يوصى به إن واجهت مشكلة في شاشة الدخول).
-4. أكّد، وانتظر انتهاء التثبيت، ثم أخرج الفلاشة وأعد التشغيل.
+1. من النظام الحي: `SUPER + Z` ثم تثبيت زول.
+2. اختر القرص الهدف، وأدخل اسم المستخدم واسم الجهاز وكلمة المرور والمنطقة الزمنية.
+3. اختر الدخول التلقائي إن رغبت (يفيد عند مشاكل شاشة الدخول).
+4. أكّد وانتظر الانتهاء، ثم أخرج الفلاشة وأعد التشغيل.
 
-سجل التثبيت يُحفظ في `/tmp/zool-install.log` على النظام الحي.
+سجل التثبيت محفوظ في `/tmp/zool-install.log` على النظام الحي.
 
----
-
-## ⌨️ أهم الاختصارات
+## أهم الاختصارات
 
 | الاختصار | الوظيفة |
 |---|---|
 | `SUPER + F1` | عرض كل الاختصارات |
 | `SUPER + Z` | قائمة زول |
 | `SUPER + Return` | طرفية زول |
-| `SUPER + Space` | قائمة التطبيقات (Wofi) |
+| `SUPER + Space` | قائمة التطبيقات |
 | `SUPER + B` / `SUPER + E` | المتصفح / مدير الملفات |
 | `SUPER + W` / `ALT + F4` | إغلاق النافذة |
-| `SUPER + T` | تغيير الثيم (٦ ثيمات) |
+| `SUPER + T` | تغيير الثيم |
 | `SUPER + C` | سجل الحافظة |
 | `SUPER + N` | الضوء الليلي |
 | `SUPER + L` | قفل الشاشة |
 | `SUPER + Escape` | قائمة الطاقة |
-| `Alt + Shift` | تبديل اللغة (EN ↔ عربي) |
-| `SUPER + S` / `Tab` / `D` / `A` | إعدادات سريعة / مساحات العمل / التقويم / الإشعارات — Quickshell فقط (انظر القسم أدناه) |
+| `Alt + Shift` | تبديل اللغة |
+| `SUPER + S` / `Tab` / `D` / `A` | إعدادات سريعة / مساحات العمل / التقويم / الإشعارات — Quickshell فقط |
 
----
-
-## 💻 المتطلبات
+## المتطلبات
 
 - معالج 64-بت (x86_64).
 - ذاكرة 2GB على الأقل، والأفضل 4GB.
 - مساحة قرص 15GB فأكثر للتثبيت.
-- يعمل بوضع **UEFI** و**BIOS (Legacy)**.
+- يعمل بوضع UEFI و BIOS (Legacy).
 
----
-
-## 🗂️ هيكل المستودع
+## هيكل المستودع
 
 | المجلد | يُنسخ إلى | المحتوى |
 |---|---|---|
-| `bin/` | `/usr/local/bin` | أوامر زول (`zool-install`، `zool-prayer`، `zool-menu`…) |
-| `config/` | `/etc/skel/.config` | إعدادات Hyprland وWaybar وWofi وMako، و`quickshell/zool` التجريبي |
+| `bin/` | `/usr/local/bin` | أوامر زول |
+| `config/` | `/etc/skel/.config` | Hyprland، Waybar، Wofi، Mako، و`quickshell/zool` التجريبي |
 | `etc/` | `/etc` | إعدادات النظام (الجلسة، systemd، mkinitcpio، Plymouth) |
 | `share/` | `/usr/share` | الشعار والخلفيات والخطوط وثيم Plymouth |
-| `themes/` | `/usr/share/zool/themes` | ثيمات زول (turath · khartoum · mroe · nile-night · kush-dawn · jazeera-green) |
+| `themes/` | `/usr/share/zool/themes` | ثيمات زول |
 | `default/` | `/usr/share/zool/default` | الافتراضيات (ملف القائمة `menu.conf`) |
 | `migrations/` | — | ترحيلات تُنفَّذ مرة عند `zool-update` |
 | `iso/` | — | إعدادات الـ ISO: الحزم، GRUB، Syslinux |
 
----
-
-## 🔄 التحديث
+## التحديث
 
 ```bash
-zool-update          # حزم النظام + آخر ملفات زول من GitHub
-zool-update --zool   # ملفات زول فقط
+zool-update          # حزم النظام + آخر ملفات زول
+zool-update --zool    # ملفات زول فقط
 zool-update check    # هل يوجد تحديث؟
 ```
 
-## 🏗️ البناء من المصدر
+## البناء من المصدر
 
 ```bash
 sudo pacman -S --needed archiso git grub squashfs-tools libisoburn mtools dosfstools freetype2
@@ -229,61 +164,37 @@ cd zool-os-arch
 bash build-zoolos.sh
 ```
 
-ينتج الملف `zoolos-….iso` مع مجموعه `.sha256`. يلزم 12GB مساحة حرة. التفاصيل الكاملة في [`docs/BUILD.md`](docs/BUILD.md).
+ينتج ملف `zoolos-….iso` مع مجموعه `.sha256`. يلزم 12GB مساحة حرة. التفاصيل الكاملة في [`docs/BUILD.md`](docs/BUILD.md).
 
----
+## ملاحظات معروفة
 
-## 🛠️ ملاحظات معروفة
+- شاشة سوداء بعد التثبيت على بعض الأجهزة القديمة (Intel Atom/Celeron): اختر الدخول التلقائي أثناء التثبيت.
+- Quickshell تجريبي وغير مُختبَر على عتاد حقيقي بعد؛ `zool-quickshell-toggle` يرجع للنظام القديم فوراً عند الحاجة.
+- المشروع ما زال في مرحلة مبكرة. الإبلاغ عن الأخطاء مرحّب به في [Issues](https://github.com/imrnsec/zool-os-arch/issues).
 
-- **شاشة سوداء بعد التثبيت على بعض الأجهزة** (Intel Atom/Celeron القديم): اختر **الدخول التلقائي** أثناء التثبيت.
-- **Quickshell تجريبي وغير مُختبَر على عتاد حقيقي بعد** — متوقع وجود أخطاء؛ `zool-quickshell-toggle` يرجعك لـ Waybar+Mako فوراً.
-- المشروع ما زال في مرحلة مبكرة. أخبرنا بأي خطأ في [Issues](https://github.com/imrnsec/zool-os-arch/issues) مع صورة أو ملف السجل.
+## المساهمة
 
----
+الأفكار والتصاميم والترجمات وإصلاحات الأخطاء كلها مرحّب بها عبر Issue أو Pull Request.
 
-## 🤝 المساهمة
-
-الأفكار والتصاميم والترجمات وإصلاحات الأخطاء كلها مرحّب بها. افتح Issue أو Pull Request.
-
-## 📜 الترخيص
+## الترخيص
 
 بنية المستودع وأدوات الحزم مستوحاة من [Omarchy](https://github.com/basecamp/omarchy) (MIT © David Heinemeier Hansson). الخطوط Amiri وReem Kufi تحت رخصة OFL.
 
----
+## تواصل
 
-## 📬 تواصل معي
-
-<div align="center">
-
-[![Instagram](https://img.shields.io/badge/Instagram-@imrn.sec-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/imrn.sec)
-[![X](https://img.shields.io/badge/X-@imrnsec-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/imrnsec)
-
-</div>
+[Instagram @imrn.sec](https://instagram.com/imrn.sec) · [X @imrnsec](https://x.com/imrnsec)
 
 ---
 
 <details>
-<summary><b>English summary</b></summary>
+<summary>English summary</summary>
 
-**Zool OS** is a lightweight (~1.9 GB ISO) Sudanese-themed Linux distribution based on Arch Linux with the Hyprland Wayland compositor. "Zool" (زول) is Sudanese Arabic for "person" and is the most recognisable word of the Sudanese dialect.
+Zool OS is a lightweight (~1.9 GB ISO) Sudanese Linux distribution based on Arch Linux with the Hyprland Wayland compositor. "Zool" (زول) is Sudanese Arabic for "person."
 
-**What's new in v0.2:**
-- **Split-panel login screen** — left side shows the current theme's wallpaper, right side is a warm cream login panel with a fixed greeting "مرحباً بك يا زول", a live clock, and power buttons.
-- **Simplified Waybar** — floating bar with only three colours: sand (all status modules), gold (logo, active workspace, upcoming prayer), red (critical alerts only). No colour noise.
-- **Wofi card-grid** — app launcher shows icons above labels in a 3-column grid with 52×52 icon cards; selected card highlights in the theme's gold.
-- **Two curated Sudanese themes** replacing the previous 13:
-  - **Turath (تراث)** — Meroë pyramids, Nubian doors, felucca on the Nile; warm dark palette.
-  - **Khartoum (خرطوم)** — Corinthia tower at sunset, Khartoum by day and night; modern palette.
-- **Wallpaper scaling fixed** — `swaybg -m fill` correctly covers the screen without black borders.
-- **Experimental Quickshell shell** — a new "Nile × Kush" visual direction (floating bar, quick settings, launcher, power menu, workspace overview, calendar/media, clipboard, notification center) with bundled Phosphor icons, gradually replacing Waybar/Wofi/Mako. Opt-in only (`zool-quickshell-toggle`), untested on real hardware yet — falls back instantly to the old stack.
-- **Four new themes** (Meroë Sands, Nile Night, Kush Dawn, Jazeera Green) alongside Turath and Khartoum, selectable via `zool-theme`.
+Six themes are available (Turath, Khartoum, Meroë Sands, Nile Night, Kush Dawn, Jazeera Green), switchable with `zool-theme`. An experimental Quickshell-based shell is being built alongside the existing Waybar/Wofi/Mako stack, covering a floating top bar, quick settings, launcher, power menu, workspace overview, calendar and media popup, clipboard and emoji tool, and a notification center. It is opt-in (`zool-quickshell-toggle`) and not yet tested on real hardware; it falls back to the existing stack instantly.
 
-**Features:** Arabic-first GUI installer, offline prayer times + Hijri date in Waybar with adhan notification, bundled Arabic fonts (Reem Kufi, Amiri, IBM Plex Sans Arabic), custom Zool GRUB theme and boot animation, an Omarchy-style hierarchical menu (`SUPER + Z`), fzf package pickers for Arch repos and the AUR (yay), in-place updates from GitHub (`zool-update`), media codecs, PDF/image viewers, and optional LibreOffice.
+Other features: Arabic-first GUI installer, offline prayer times and Hijri date with adhan notification, bundled Arabic fonts, custom GRUB theme and boot animation, an Omarchy-style hierarchical menu (`SUPER + Z`), package pickers for Arch repos and the AUR, in-place updates (`zool-update`), media codecs, and standard desktop applications.
 
-**Download:** grab the ISO from [Releases](https://github.com/imrnsec/zool-os-arch/releases/latest), write it with `dd` (Linux) or Rufus in DD mode (Windows), boot it in UEFI or BIOS mode, then press `SUPER + Z` → *Install Zool OS*. The installer erases the selected disk.
-
-**Build:** see [`docs/BUILD.md`](docs/BUILD.md).
-
-**Follow:** [Instagram @imrn.sec](https://instagram.com/imrn.sec) · [X @imrnsec](https://x.com/imrnsec)
+Download the ISO from [Releases](https://github.com/imrnsec/zool-os-arch/releases/latest), write it with `dd` or Rufus in DD mode, boot in UEFI or BIOS mode, then install via `SUPER + Z` → Install Zool OS. The installer erases the selected disk. Build instructions: [`docs/BUILD.md`](docs/BUILD.md).
 
 </details>
