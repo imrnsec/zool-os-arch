@@ -134,6 +134,10 @@ PanelWindow {
             // ── الوسط: الساعة والتاريخ والصلاة ──
             ColumnLayout {
                 spacing: 0
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: Quickshell.execDetached(["qs", "-c", "zool", "ipc", "call", "calendar", "toggle"])
+                }
                 Text {
                     id: clockText
                     Layout.alignment: Qt.AlignHCenter

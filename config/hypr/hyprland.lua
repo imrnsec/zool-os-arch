@@ -206,7 +206,8 @@ B(mod .. " + S",      X("zool-quicksettings-toggle"))  -- الإعدادات ا�
 B(mod .. " + Tab",    X("zool-workspaces-toggle"))     -- نظرة عامة على مساحات العمل (Quickshell فقط)
 B(mod .. " + F1",     X("zool-keys"))
 B(mod .. " + SHIFT + W", X("zool-wallpaper pick"))
-B(mod .. " + C",      X("sh -c 'cliphist list | wofi --dmenu | cliphist decode | wl-copy'"))
+B(mod .. " + C",      X("zool-tools-toggle"))     -- الحافظة والرموز: wofi، أو Quickshell إن فُعِّل
+B(mod .. " + D",      X("zool-calendar-toggle"))  -- التقويم والوسائط والصينية (Quickshell فقط)
 B("Print",            X("zool-screenshot region"))
 B("SHIFT + Print",    X("zool-screenshot full"))
 

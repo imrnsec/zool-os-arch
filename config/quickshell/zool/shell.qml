@@ -10,4 +10,6 @@ ShellRoot {
     Launcher {}
     PowerMenu {}
     Workspaces {}
+    Popups {}
+    Tools {}
 }
