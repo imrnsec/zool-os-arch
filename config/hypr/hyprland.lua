@@ -60,7 +60,8 @@ hl.on("hyprland.start", function()
     for _, cmd in ipairs({
         "sh -c '[ -e \"$HOME/.config/zool/lock-on-start\" ] && zool-lock'",   -- كلمة المرور عند بدء التشغيل
         "zool-wallpaper",
-        "waybar",
+        -- الشريط: Quickshell (قيد التجربة) إن فُعِّل ووُجد، وإلا Waybar كالمعتاد
+        "sh -c '[ -e \"$HOME/.config/zool/quickshell-enabled\" ] && command -v qs >/dev/null 2>&1 && qs -c zool || waybar'",
         "mako",
         "zool-prayer daemon",
         "hypridle",

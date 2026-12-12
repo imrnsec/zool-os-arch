@@ -1,0 +1,24 @@
+#!/bin/bash
+# zool-quickshell-toggle — تفعيل/تعطيل الشريط التجريبي الجديد (Quickshell) بدل Waybar
+# المرحلة الأولى فقط: الشريط العلوي (الجزيرة العائمة). لا يزال قيد التطوير.
+set -e
+FLAG="${XDG_CONFIG_HOME:-$HOME/.config}/zool/quickshell-enabled"
+
+if ! command -v qs >/dev/null 2>&1 && ! command -v quickshell >/dev/null 2>&1; then
+    echo "Quickshell غير مثبَّت. ثبّته أولاً من AUR:"
+    echo "  yay -S quickshell-git"
+    exit 1
+fi
+
+if [ -e "$FLAG" ]; then
+    rm -f "$FLAG"
+    pkill -x qs 2>/dev/null || pkill -x quickshell 2>/dev/null || true
+    (waybar &disown) 2>/dev/null || true
+    echo "رجعنا إلى Waybar."
+else
+    mkdir -p "$(dirname "$FLAG")"
+    touch "$FLAG"
+    pkill -x waybar 2>/dev/null || true
+    (qs -c zool &disown) 2>/dev/null || (quickshell -c zool &disown) 2>/dev/null || true
+    echo "تم تفعيل Quickshell (تجريبي). لإلغاء التفعيل: zool-quickshell-toggle"
+fi

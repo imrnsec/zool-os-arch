@@ -160,6 +160,25 @@ border-color=#$red
 EOF
     rm -f "$STATE/kitty.conf"
 
+    # ── Quickshell (الشريط والقوائم المنبثقة الجديدة) ──
+    # يُقرأ عبر Theme.qml في config/quickshell/zool — لا حاجة لإعادة تشغيل qs
+    cat > "$STATE/quickshell.json" <<EOF
+{
+  "night": "#$night",
+  "surface": "#$surface",
+  "surface2": "#$surface2",
+  "sand": "#$sand",
+  "sandDim": "#$sand_dim",
+  "gold": "#$gold",
+  "goldLight": "#$yellow",
+  "terracotta": "#$terracotta",
+  "teal": "#$teal",
+  "tealLight": "#$blue",
+  "acacia": "#$acacia",
+  "magenta": "#$magenta"
+}
+EOF
+
     # ── الخلفية (أول ملف في backgrounds/) وشاشة القفل ──
     local WALLPAPER
     WALLPAPER=$(find "$dir/backgrounds" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) 2>/dev/null | sort | head -1)
