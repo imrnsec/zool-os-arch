@@ -158,9 +158,13 @@ PanelWindow {
 
             Rectangle { Layout.preferredWidth: 1; Layout.fillHeight: true; Layout.topMargin: 10; Layout.bottomMargin: 10; color: Qt.rgba(1,1,1,0.12) }
 
-            // ── يسار: الإعدادات السريعة وزر الطاقة ──
+            // ── يسار: الإشعارات والإعدادات السريعة وزر الطاقة ──
             RowLayout {
                 spacing: 14
+                Icon {
+                    glyph: Icons.bellSimple; color: Theme.sand; size: 17
+                    MouseArea { anchors.fill: parent; onClicked: Quickshell.execDetached(["qs", "-c", "zool", "ipc", "call", "notifications", "toggle"]) }
+                }
                 Icon {
                     glyph: Icons.gear; color: Theme.sand; size: 17
                     MouseArea { anchors.fill: parent; onClicked: Quickshell.execDetached(["qs", "-c", "zool", "ipc", "call", "quicksettings", "toggle"]) }

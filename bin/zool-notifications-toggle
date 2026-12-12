@@ -1,0 +1,5 @@
+#!/bin/sh
+# مركز الإشعارات: Quickshell فقط (لا مكافئ قديم — mako ليس له مركز إشعارات)
+FLAG="${XDG_CONFIG_HOME:-$HOME/.config}/zool/quickshell-enabled"
+[ -e "$FLAG" ] && command -v qs >/dev/null 2>&1 && exec qs -c zool ipc call notifications toggle
+exit 0

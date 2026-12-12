@@ -132,7 +132,7 @@ PanelWindow {
                     model: [
                         { name: "واي فاي", icon: Icons.wifi, on: panel.wifiOn, cmd: "nmcli radio wifi" },
                         { name: "بلوتوث", icon: Icons.bluetooth, on: panel.btOn, cmd: "zool-blueman-launch" },
-                        { name: "عدم الإزعاج", icon: Icons.moon, on: panel.dndOn, cmd: "makoctl set-mode do-not-disturb" },
+                        { name: "عدم الإزعاج", icon: Icons.moon, on: panel.dndOn, cmd: "qs -c zool ipc call notifications toggleDnd" },
                         { name: "الإضاءة الليلية", icon: Icons.sun, on: false, cmd: "zool-nightlight toggle" }
                     ]
                     delegate: Rectangle {

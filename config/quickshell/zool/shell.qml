@@ -12,4 +12,5 @@ ShellRoot {
     Workspaces {}
     Popups {}
     Tools {}
+    Notifications {}
 }

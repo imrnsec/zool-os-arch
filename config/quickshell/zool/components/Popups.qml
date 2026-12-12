@@ -196,7 +196,7 @@ PanelWindow {
                         { name: "إعدادات الشبكة", icon: Icons.wifi, cmd: ["nm-connection-editor"] },
                         { name: "البلوتوث", icon: Icons.bluetooth, cmd: ["zool-blueman-launch"] },
                         { name: "الحافظة والرموز", icon: Icons.search, cmd: ["qs", "-c", "zool", "ipc", "call", "tools", "toggle"] },
-                        { name: "كتم كل الإشعارات", icon: Icons.bellSimple, cmd: ["makoctl", "dismiss-all"] }
+                        { name: "كتم كل الإشعارات", icon: Icons.bellSimple, cmd: ["qs", "-c", "zool", "ipc", "call", "notifications", "dismissAll"] }
                     ]
                     delegate: Rectangle {
                         Layout.fillWidth: true

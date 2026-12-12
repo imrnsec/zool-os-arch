@@ -1,6 +1,6 @@
 #!/bin/bash
-# zool-quickshell-toggle — تفعيل/تعطيل الشريط التجريبي الجديد (Quickshell) بدل Waybar
-# المرحلة الأولى فقط: الشريط العلوي (الجزيرة العائمة). لا يزال قيد التطوير.
+# zool-quickshell-toggle — تفعيل/تعطيل الشريط التجريبي الجديد (Quickshell) بدل Waybar/Mako
+# لا يزال قيد التطوير وغير مُختبَر على عتاد فعلي.
 set -e
 FLAG="${XDG_CONFIG_HOME:-$HOME/.config}/zool/quickshell-enabled"
 
@@ -14,11 +14,15 @@ if [ -e "$FLAG" ]; then
     rm -f "$FLAG"
     pkill -x qs 2>/dev/null || pkill -x quickshell 2>/dev/null || true
     (waybar &disown) 2>/dev/null || true
-    echo "رجعنا إلى Waybar."
+    (mako &disown) 2>/dev/null || true
+    echo "رجعنا إلى Waybar + Mako."
 else
     mkdir -p "$(dirname "$FLAG")"
     touch "$FLAG"
     pkill -x waybar 2>/dev/null || true
+    # مهم: إيقاف mako قبل تشغيل Quickshell — الاثنان لا يصحّ أن يخدما
+    # org.freedesktop.Notifications في نفس الوقت (انظر Notifications.qml)
+    pkill -x mako 2>/dev/null || true
     (qs -c zool &disown) 2>/dev/null || (quickshell -c zool &disown) 2>/dev/null || true
-    echo "تم تفعيل Quickshell (تجريبي). لإلغاء التفعيل: zool-quickshell-toggle"
+    echo "تم تفعيل Quickshell (تجريبي، يشمل الإشعارات الآن). لإلغاء التفعيل: zool-quickshell-toggle"
 fi

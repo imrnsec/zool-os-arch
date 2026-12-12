@@ -62,7 +62,9 @@ hl.on("hyprland.start", function()
         "zool-wallpaper",
         -- الشريط: Quickshell (قيد التجربة) إن فُعِّل ووُجد، وإلا Waybar كالمعتاد
         "sh -c '[ -e \"$HOME/.config/zool/quickshell-enabled\" ] && command -v qs >/dev/null 2>&1 && qs -c zool || waybar'",
-        "mako",
+        -- mako: فقط إذا لم يُفعَّل Quickshell (قائمه الآن يخدم org.freedesktop.Notifications
+        -- بنفسه — تشغيل خادمَي إشعارات معاً على نفس اسم DBus يسبّب تعارضاً غير مضمون النتيجة)
+        "sh -c '[ -e \"$HOME/.config/zool/quickshell-enabled\" ] || mako'",
         "zool-prayer daemon",
         "hypridle",
         "zool-battery-monitor",
@@ -207,7 +209,8 @@ B(mod .. " + Tab",    X("zool-workspaces-toggle"))     -- نظرة عامة عل
 B(mod .. " + F1",     X("zool-keys"))
 B(mod .. " + SHIFT + W", X("zool-wallpaper pick"))
 B(mod .. " + C",      X("zool-tools-toggle"))     -- الحافظة والرموز: wofi، أو Quickshell إن فُعِّل
-B(mod .. " + D",      X("zool-calendar-toggle"))  -- التقويم والوسائط والصينية (Quickshell فقط)
+B(mod .. " + D",      X("zool-calendar-toggle"))       -- التقويم والوسائط والصينية (Quickshell فقط)
+B(mod .. " + A",      X("zool-notifications-toggle"))  -- مركز الإشعارات (Quickshell فقط)
 B("Print",            X("zool-screenshot region"))
 B("SHIFT + Print",    X("zool-screenshot full"))
 
