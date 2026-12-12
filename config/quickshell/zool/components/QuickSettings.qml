@@ -110,12 +110,12 @@ PanelWindow {
                 }
                 Item { Layout.fillWidth: true }
                 RowLayout {
-                    spacing: 8
-                    Text { text: "⚙"; color: Theme.sand; font.pixelSize: 16
+                    spacing: 10
+                    Icon { glyph: Icons.gear; color: Theme.sand; size: 17
                         MouseArea { anchors.fill: parent; onClicked: { Quickshell.execDetached(["zool-settings"]); panel.visible = false } } }
-                    Text { text: "📷"; color: Theme.sand; font.pixelSize: 16
+                    Icon { glyph: Icons.camera; color: Theme.sand; size: 17
                         MouseArea { anchors.fill: parent; onClicked: { Quickshell.execDetached(["zool-screenshot", "region"]); panel.visible = false } } }
-                    Text { text: "⏻"; color: Theme.terracotta; font.pixelSize: 16
+                    Icon { glyph: Icons.powerOff; color: Theme.terracotta; size: 17
                         MouseArea { anchors.fill: parent; onClicked: { Quickshell.execDetached(["zool-power"]); panel.visible = false } } }
                 }
             }
@@ -130,10 +130,10 @@ PanelWindow {
 
                 Repeater {
                     model: [
-                        { name: "واي فاي", icon: "📶", on: panel.wifiOn, cmd: "nmcli radio wifi" },
-                        { name: "بلوتوث", icon: "🔵", on: panel.btOn, cmd: "zool-blueman-launch" },
-                        { name: "عدم الإزعاج", icon: "🌙", on: panel.dndOn, cmd: "makoctl set-mode do-not-disturb" },
-                        { name: "الإضاءة الليلية", icon: "🌗", on: false, cmd: "zool-nightlight toggle" }
+                        { name: "واي فاي", icon: Icons.wifi, on: panel.wifiOn, cmd: "nmcli radio wifi" },
+                        { name: "بلوتوث", icon: Icons.bluetooth, on: panel.btOn, cmd: "zool-blueman-launch" },
+                        { name: "عدم الإزعاج", icon: Icons.moon, on: panel.dndOn, cmd: "makoctl set-mode do-not-disturb" },
+                        { name: "الإضاءة الليلية", icon: Icons.sun, on: false, cmd: "zool-nightlight toggle" }
                     ]
                     delegate: Rectangle {
                         Layout.fillWidth: true
@@ -146,7 +146,7 @@ PanelWindow {
                         ColumnLayout {
                             anchors.centerIn: parent
                             spacing: 4
-                            Text { text: modelData.icon; font.pixelSize: 20; Layout.alignment: Qt.AlignHCenter }
+                            Icon { glyph: modelData.icon; color: modelData.on ? Theme.gold : Theme.sandDim; size: 22; Layout.alignment: Qt.AlignHCenter }
                             Text { text: modelData.name; color: Theme.sand; font.pixelSize: 12; font.family: Theme.fontUI; Layout.alignment: Qt.AlignHCenter }
                         }
                         MouseArea {

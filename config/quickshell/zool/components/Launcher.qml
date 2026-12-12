@@ -105,7 +105,7 @@ PanelWindow {
                     anchors.leftMargin: 18
                     anchors.rightMargin: 18
                     layoutDirection: Qt.RightToLeft
-                    Text { text: "🔍"; color: Theme.gold; font.pixelSize: 16 }
+                    Icon { glyph: Icons.search; color: Theme.gold; size: 16 }
                     TextInput {
                         id: query
                         Layout.fillWidth: true

@@ -157,16 +157,12 @@ PanelWindow {
             // ── يسار: الإعدادات السريعة وزر الطاقة ──
             RowLayout {
                 spacing: 14
-                Text {
-                    text: "⚙"
-                    color: Theme.sand
-                    font.pixelSize: 16
+                Icon {
+                    glyph: Icons.gear; color: Theme.sand; size: 17
                     MouseArea { anchors.fill: parent; onClicked: Quickshell.execDetached(["qs", "-c", "zool", "ipc", "call", "quicksettings", "toggle"]) }
                 }
-                Text {
-                    text: "⏻"
-                    color: Theme.terracotta
-                    font.pixelSize: 17
+                Icon {
+                    glyph: Icons.powerOff; color: Theme.terracotta; size: 18
                     MouseArea { anchors.fill: parent; onClicked: Quickshell.execDetached(["qs", "-c", "zool", "ipc", "call", "powermenu", "toggle"]) }
                 }
             }

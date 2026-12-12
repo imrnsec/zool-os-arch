@@ -44,11 +44,11 @@ PanelWindow {
 
         Repeater {
             model: [
-                { name: "قفل", key: "L", icon: "🔒", cmd: ["zool-lock"], danger: false },
-                { name: "سكون", key: "S", icon: "🌙", cmd: ["systemctl", "suspend"], danger: false },
-                { name: "إعادة التشغيل", key: "R", icon: "🔄", cmd: ["systemctl", "reboot"], danger: false, selected: true },
-                { name: "تسجيل الخروج", key: "O", icon: "🚪", cmd: ["sh", "-c", "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit"], danger: false },
-                { name: "إيقاف التشغيل", key: "P", icon: "⏻", cmd: ["systemctl", "poweroff"], danger: true }
+                { name: "قفل", key: "L", icon: Icons.lock, cmd: ["zool-lock"], danger: false },
+                { name: "سكون", key: "S", icon: Icons.moon, cmd: ["systemctl", "suspend"], danger: false },
+                { name: "إعادة التشغيل", key: "R", icon: Icons.arrowClockwise, cmd: ["systemctl", "reboot"], danger: false, selected: true },
+                { name: "تسجيل الخروج", key: "O", icon: Icons.signOut, cmd: ["sh", "-c", "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit"], danger: false },
+                { name: "إيقاف التشغيل", key: "P", icon: Icons.powerOff, cmd: ["systemctl", "poweroff"], danger: true }
             ]
             delegate: Rectangle {
                 width: 150; height: 170
@@ -60,7 +60,7 @@ PanelWindow {
                 ColumnLayout {
                     anchors.centerIn: parent
                     spacing: 10
-                    Text { text: modelData.icon; font.pixelSize: 34; Layout.alignment: Qt.AlignHCenter
+                    Icon { glyph: modelData.icon; size: 32; Layout.alignment: Qt.AlignHCenter
                         color: modelData.danger ? Theme.terracotta : Theme.sand }
                     Text { text: modelData.name; color: Theme.sand; font.pixelSize: 14; font.family: Theme.fontUI; Layout.alignment: Qt.AlignHCenter }
                     Text { text: modelData.key; color: Theme.sandDim; font.pixelSize: 11; font.family: Theme.fontMono; Layout.alignment: Qt.AlignHCenter }
