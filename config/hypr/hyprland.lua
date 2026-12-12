@@ -32,7 +32,7 @@ end
 local terminal = "zool-terminal"
 local files    = "thunar"
 local browser  = "firefox"
-local menu     = "wofi --show drun"
+local menu     = "zool-launcher-toggle"  -- wofi، أو Quickshell إن فُعِّل (zool-quickshell-toggle)
 
 -- ── ألوان الثيم الحالي (يكتبها zool-theme في ~/.config/zool/theme/hypr) ──
 local gold       = "rgba(e8b04aff)"
@@ -201,7 +201,8 @@ B(mod .. " + Z",      X("zool-menu"))
 B(mod .. " + ALT + Space",  X("zool-menu"))            -- كما في Omarchy
 B(mod .. " + CTRL + Space", X("zool-wallpaper next"))  -- الخلفية التالية
 B(mod .. " + L",      X("zool-lock"))
-B(mod .. " + Escape", X("zool-power"))
+B(mod .. " + Escape", X("zool-powermenu-toggle"))
+B(mod .. " + S",      X("zool-quicksettings-toggle"))  -- الإعدادات السريعة (Quickshell فقط)
 B(mod .. " + F1",     X("zool-keys"))
 B(mod .. " + SHIFT + W", X("zool-wallpaper pick"))
 B(mod .. " + C",      X("sh -c 'cliphist list | wofi --dmenu | cliphist decode | wl-copy'"))

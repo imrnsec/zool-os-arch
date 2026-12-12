@@ -6,4 +6,7 @@ import "./components"
 
 ShellRoot {
     Bar {}
+    QuickSettings {}
+    Launcher {}
+    PowerMenu {}
 }

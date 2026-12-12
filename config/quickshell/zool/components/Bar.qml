@@ -154,14 +154,20 @@ PanelWindow {
 
             Rectangle { Layout.preferredWidth: 1; Layout.fillHeight: true; Layout.topMargin: 10; Layout.bottomMargin: 10; color: Qt.rgba(1,1,1,0.12) }
 
-            // ── يسار: الصينية وزر الطاقة ──
+            // ── يسار: الإعدادات السريعة وزر الطاقة ──
             RowLayout {
-                spacing: 10
+                spacing: 14
+                Text {
+                    text: "⚙"
+                    color: Theme.sand
+                    font.pixelSize: 16
+                    MouseArea { anchors.fill: parent; onClicked: Quickshell.execDetached(["qs", "-c", "zool", "ipc", "call", "quicksettings", "toggle"]) }
+                }
                 Text {
                     text: "⏻"
                     color: Theme.terracotta
                     font.pixelSize: 17
-                    MouseArea { anchors.fill: parent; onClicked: Quickshell.execDetached(["zool-power"]) }
+                    MouseArea { anchors.fill: parent; onClicked: Quickshell.execDetached(["qs", "-c", "zool", "ipc", "call", "powermenu", "toggle"]) }
                 }
             }
         }
