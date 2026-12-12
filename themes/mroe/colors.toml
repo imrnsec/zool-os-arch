@@ -1,0 +1,26 @@
+# رمال مروي — Meroë Edition
+# مستوحى من أهرامات مروي عند الغروب على ضفة النيل: ذهبي، تيراكوتا، أزرق-تيلي داكن
+# على خلفية نيلية ليلية. الاتجاه البصري الجديد لزول OS (النيل × كوش).
+mode = "dark"
+accent = "#e3b04b"
+selection = "#1d5560"
+muted = "#d9cfb6"
+
+background = "#0d2026"
+dark_background = "#071318"
+darker_background = "#040c0f"
+lighter_background = "#1d5560"
+
+foreground = "#f3e6c8"
+dark_foreground = "#d9cfb6"
+light_foreground = "#f6d890"
+bright_foreground = "#ffffff"
+
+red = "#c4673d"
+yellow = "#e3b04b"
+orange = "#c4673d"
+green = "#7fd0a0"
+cyan = "#4fa3a5"
+blue = "#4fa3a5"
+magenta = "#c58bb0"
+brown = "#8a5a3a"
