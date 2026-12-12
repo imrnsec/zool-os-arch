@@ -1,3 +1,4 @@
 #!/bin/sh
 # zool-clipboard — سجل الحافظة: اختر عنصراً سابقاً لنسخه من جديد
-cliphist list | wofi --dmenu --prompt "الحافظة" --width 620 --height 420 | cliphist decode | wl-copy
+# (غلاف رفيع حول zool-tools-toggle، نفس المنطق المستخدم في SUPER+C)
+exec zool-tools-toggle
