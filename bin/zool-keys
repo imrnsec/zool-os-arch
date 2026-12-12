@@ -27,6 +27,11 @@ printf '%s\n' \
   "SHIFT + Print          Screenshot the full screen" \
   "ALT + SHIFT            Switch keyboard layout (EN / Arabic)" \
   "3-finger swipe         Left/right: workspaces · down: Zool menu" \
+  "— Quickshell only (zool-quickshell-toggle) —" \
+  "SUPER + S              Quick settings" \
+  "SUPER + Tab            Workspaces overview" \
+  "SUPER + D              Calendar / media / tray" \
+  "SUPER + A              Notification center" \
   | wofi --dmenu --prompt "Keybindings" --width 640 --height 640 --columns 1 >/dev/null
 else
 printf '%s\n' \
@@ -54,5 +59,10 @@ printf '%s\n' \
   "SHIFT + Print          لقطة للشاشة كاملة" \
   "ALT + SHIFT            تبديل لغة لوحة المفاتيح (EN / عربي)" \
   "سحب بثلاث أصابع        يمين/يسار: مساحات العمل · للأسفل: قائمة زول" \
+  "— خاصة بـ Quickshell (zool-quickshell-toggle) —" \
+  "SUPER + S              الإعدادات السريعة" \
+  "SUPER + Tab            نظرة على مساحات العمل" \
+  "SUPER + D              التقويم والوسائط والصينية" \
+  "SUPER + A              مركز الإشعارات" \
   | wofi --dmenu --prompt "الاختصارات" --width 640 --height 640 --columns 1 >/dev/null
 fi
