@@ -1,0 +1,5 @@
+#!/bin/sh
+# نظرة عامة على مساحات العمل: Quickshell فقط (لا مكافئ قديم)
+FLAG="${XDG_CONFIG_HOME:-$HOME/.config}/zool/quickshell-enabled"
+[ -e "$FLAG" ] && command -v qs >/dev/null 2>&1 && exec qs -c zool ipc call workspaces toggle
+exit 0

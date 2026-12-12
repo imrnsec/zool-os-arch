@@ -203,6 +203,7 @@ B(mod .. " + CTRL + Space", X("zool-wallpaper next"))  -- الخلفية الت�
 B(mod .. " + L",      X("zool-lock"))
 B(mod .. " + Escape", X("zool-powermenu-toggle"))
 B(mod .. " + S",      X("zool-quicksettings-toggle"))  -- الإعدادات السريعة (Quickshell فقط)
+B(mod .. " + Tab",    X("zool-workspaces-toggle"))     -- نظرة عامة على مساحات العمل (Quickshell فقط)
 B(mod .. " + F1",     X("zool-keys"))
 B(mod .. " + SHIFT + W", X("zool-wallpaper pick"))
 B(mod .. " + C",      X("sh -c 'cliphist list | wofi --dmenu | cliphist decode | wl-copy'"))

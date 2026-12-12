@@ -1,0 +1,25 @@
+# ليل النيل — Nile Night
+# ليلي هادئ: تيلي داكن جداً مع لمسة ذهبية-رملية خافتة بدل التيراكوتا
+mode = "dark"
+accent = "#4fa3a5"
+selection = "#123f46"
+muted = "#9fc7c9"
+
+background = "#030c10"
+dark_background = "#010608"
+darker_background = "#000304"
+lighter_background = "#123f46"
+
+foreground = "#e9d8b4"
+dark_foreground = "#9fc7c9"
+light_foreground = "#f2e6c4"
+bright_foreground = "#ffffff"
+
+red = "#c4673d"
+yellow = "#e9d8b4"
+orange = "#c4673d"
+green = "#7fd0a0"
+cyan = "#4fa3a5"
+blue = "#5ab6b8"
+magenta = "#c58bb0"
+brown = "#5a4530"

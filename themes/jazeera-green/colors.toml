@@ -1,0 +1,25 @@
+# أخضر الجزيرة — Jazeera Green
+# داكن: حقول الجزيرة الخضراء — أخضر زراعي هادئ بدل الذهبي، مع رملي دافئ
+mode = "dark"
+accent = "#7fd0a0"
+selection = "#1f4a30"
+muted = "#c7d9c9"
+
+background = "#07140d"
+dark_background = "#040c08"
+darker_background = "#020604"
+lighter_background = "#1f4a30"
+
+foreground = "#e8f0ea"
+dark_foreground = "#c7d9c9"
+light_foreground = "#eef7ef"
+bright_foreground = "#ffffff"
+
+red = "#c4673d"
+yellow = "#d9b98a"
+orange = "#c4673d"
+green = "#7fd0a0"
+cyan = "#4fa3a5"
+blue = "#4fa3a5"
+magenta = "#c58bb0"
+brown = "#5a4a30"

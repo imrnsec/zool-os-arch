@@ -1,0 +1,25 @@
+# فجر كوش — Kush Dawn
+# فاتح: صباح دافئ على النيل — رملي فاتح مع تيراكوتا وتيلي فاتح
+mode = "light"
+accent = "#c4673d"
+selection = "#e8b98a"
+muted = "#6b5a45"
+
+background = "#f3e6c8"
+dark_background = "#e8b98a"
+darker_background = "#d9a36c"
+lighter_background = "#fff9ec"
+
+foreground = "#0b1d22"
+dark_foreground = "#3a2c1c"
+light_foreground = "#000000"
+bright_foreground = "#000000"
+
+red = "#c4673d"
+yellow = "#b9804a"
+orange = "#c4673d"
+green = "#3f8f5f"
+cyan = "#2f8e90"
+blue = "#2f8e90"
+magenta = "#9a5a7a"
+brown = "#6b4a30"

@@ -9,4 +9,5 @@ ShellRoot {
     QuickSettings {}
     Launcher {}
     PowerMenu {}
+    Workspaces {}
 }
