@@ -29,9 +29,11 @@
 
 - 🪶 **خفيف:** ملف الـ ISO نحو **1.9GB** فقط.
 - 🎨 **هوية سودانية متكاملة:** ثيم GRUB خاص بزول ثم شعار زول المتحرك، وشريط علوي عائم بألوان هادئة.
-- 🌆 **ثيمان سودانيان حصريان** (`SUPER + T`) يغيّران الألوان والخلفية معاً:
+- 🌆 **ستة ثيمات سودانية** (`SUPER + T` أو `zool-theme set <اسم>`) تغيّر الألوان والخلفية معاً:
   - **تراث** — أهرامات مروي والنيل، ألوان ليلية دافئة
   - **خرطوم** — برج الكورنثيا وليل الخرطوم، ألوان نهارية وليلية
+  - **رمال مروي، ليل النيل، فجر كوش، أخضر الجزيرة** — مجموعة «النيل × كوش» الجديدة (فجر كوش ثيم فاتح، البقية داكنة)
+- 🧪 **شريط Quickshell تجريبي** يستبدل Waybar/Wofi/Mako تدريجياً: "جزيرة عائمة" علوية، إعدادات سريعة، مُشغِّل، قائمة طاقة، نظرة مساحات عمل، تقويم ووسائط وصينية، حافظة ورموز، ومركز إشعارات — كله خلف علم اختياري، انظر قسم «Quickshell (تجريبي)» أدناه.
 - 🔐 **شاشة دخول احترافية:** واجهة مقسومة — صورة سودانية في اليسار، لوح دخول كريمي في اليمين، مع تاريخ ووقت وأزرار طاقة.
 - 🕌 **أوقات الصلاة والتاريخ الهجري** في الشريط العلوي مع إشعار الأذان، تُحسب محلياً دون إنترنت (`zool-prayer`).
 - 🔤 **خط عربي مريح للقراءة:** IBM Plex Sans Arabic للواجهة، وReem Kufi للعناوين، وAmiri للنصوص.
@@ -95,6 +97,37 @@
 
 ---
 
+## 🧪 Quickshell (تجريبي)
+
+اتجاه بصري جديد ("النيل × كوش") يُبنى تدريجياً فوق [Quickshell](https://quickshell.outfoxxed.me)
+بدل Waybar/Wofi/Mako، بأيقونات [Phosphor](https://phosphoricons.com) مُضمَّنة وألوان الثيم الحالي حيّة.
+**غير مُفعَّل افتراضياً وغير مُختبَر بعد على عتاد حقيقي** — جرّبه فقط إن كنت تقبل بعض الخلل المؤقت.
+
+**التفعيل:**
+```bash
+yay -S quickshell-git     # مرة واحدة فقط
+zool-quickshell-toggle    # تفعيل / رجوع إلى Waybar+Mako فوراً
+```
+أو من قائمة زول: **`SUPER + Z` → المظهر → الشريط الجديد Quickshell**.
+
+**الموجود حالياً** (كله في `config/quickshell/zool/`، خلف ملف `~/.config/zool/quickshell-enabled`):
+
+| المكوّن | المفتاح | البديل القديم |
+|---|---|---|
+| الشريط العلوي (الجزيرة العائمة) | — | Waybar |
+| الإعدادات السريعة | `SUPER + S` | — |
+| المُشغِّل | `SUPER + Space` | Wofi |
+| قائمة الطاقة | `SUPER + Esc` | `zool-power` |
+| نظرة مساحات العمل | `SUPER + Tab` | — |
+| التقويم + الوسائط + الصينية | `SUPER + D` | — |
+| الحافظة + الرموز | `SUPER + C` | `zool-clipboard` |
+| مركز الإشعارات | `SUPER + A` | — (يحلّ محل Mako كاملاً عند التفعيل) |
+
+**لماذا بعض الأجزاء بقيت على القديم:** شاشة القفل تبقى عبر `hyprlock` (بروتوكول قفل حسّاس)،
+ولقطة الشاشة عبر `grim`/`slurp` — الاثنان يعملان تماماً ولا داعي لإعادة بنائهما في QML.
+
+---
+
 ## 📥 التنزيل
 
 1. افتح صفحة **[Releases](https://github.com/imrnsec/zool-os-arch/releases/latest)** ونزّل ملف `zoolos-….iso`.
@@ -145,11 +178,13 @@ sudo dd if=zoolos-*.iso of=/dev/sdX bs=4M status=progress oflag=sync
 | `SUPER + Space` | قائمة التطبيقات (Wofi) |
 | `SUPER + B` / `SUPER + E` | المتصفح / مدير الملفات |
 | `SUPER + W` / `ALT + F4` | إغلاق النافذة |
-| `SUPER + T` | تغيير الثيم (تراث ↔ خرطوم) |
+| `SUPER + T` | تغيير الثيم (٦ ثيمات) |
+| `SUPER + C` | سجل الحافظة |
 | `SUPER + N` | الضوء الليلي |
 | `SUPER + L` | قفل الشاشة |
 | `SUPER + Escape` | قائمة الطاقة |
 | `Alt + Shift` | تبديل اللغة (EN ↔ عربي) |
+| `SUPER + S` / `Tab` / `D` / `A` | إعدادات سريعة / مساحات العمل / التقويم / الإشعارات — Quickshell فقط (انظر القسم أدناه) |
 
 ---
 
@@ -167,10 +202,10 @@ sudo dd if=zoolos-*.iso of=/dev/sdX bs=4M status=progress oflag=sync
 | المجلد | يُنسخ إلى | المحتوى |
 |---|---|---|
 | `bin/` | `/usr/local/bin` | أوامر زول (`zool-install`، `zool-prayer`، `zool-menu`…) |
-| `config/` | `/etc/skel/.config` | إعدادات Hyprland وWaybar وWofi وMako |
+| `config/` | `/etc/skel/.config` | إعدادات Hyprland وWaybar وWofi وMako، و`quickshell/zool` التجريبي |
 | `etc/` | `/etc` | إعدادات النظام (الجلسة، systemd، mkinitcpio، Plymouth) |
 | `share/` | `/usr/share` | الشعار والخلفيات والخطوط وثيم Plymouth |
-| `themes/` | `/usr/share/zool/themes` | ثيمات زول (turath · khartoum) |
+| `themes/` | `/usr/share/zool/themes` | ثيمات زول (turath · khartoum · mroe · nile-night · kush-dawn · jazeera-green) |
 | `default/` | `/usr/share/zool/default` | الافتراضيات (ملف القائمة `menu.conf`) |
 | `migrations/` | — | ترحيلات تُنفَّذ مرة عند `zool-update` |
 | `iso/` | — | إعدادات الـ ISO: الحزم، GRUB، Syslinux |
@@ -201,6 +236,7 @@ bash build-zoolos.sh
 ## 🛠️ ملاحظات معروفة
 
 - **شاشة سوداء بعد التثبيت على بعض الأجهزة** (Intel Atom/Celeron القديم): اختر **الدخول التلقائي** أثناء التثبيت.
+- **Quickshell تجريبي وغير مُختبَر على عتاد حقيقي بعد** — متوقع وجود أخطاء؛ `zool-quickshell-toggle` يرجعك لـ Waybar+Mako فوراً.
 - المشروع ما زال في مرحلة مبكرة. أخبرنا بأي خطأ في [Issues](https://github.com/imrnsec/zool-os-arch/issues) مع صورة أو ملف السجل.
 
 ---
@@ -239,6 +275,8 @@ bash build-zoolos.sh
   - **Turath (تراث)** — Meroë pyramids, Nubian doors, felucca on the Nile; warm dark palette.
   - **Khartoum (خرطوم)** — Corinthia tower at sunset, Khartoum by day and night; modern palette.
 - **Wallpaper scaling fixed** — `swaybg -m fill` correctly covers the screen without black borders.
+- **Experimental Quickshell shell** — a new "Nile × Kush" visual direction (floating bar, quick settings, launcher, power menu, workspace overview, calendar/media, clipboard, notification center) with bundled Phosphor icons, gradually replacing Waybar/Wofi/Mako. Opt-in only (`zool-quickshell-toggle`), untested on real hardware yet — falls back instantly to the old stack.
+- **Four new themes** (Meroë Sands, Nile Night, Kush Dawn, Jazeera Green) alongside Turath and Khartoum, selectable via `zool-theme`.
 
 **Features:** Arabic-first GUI installer, offline prayer times + Hijri date in Waybar with adhan notification, bundled Arabic fonts (Reem Kufi, Amiri, IBM Plex Sans Arabic), custom Zool GRUB theme and boot animation, an Omarchy-style hierarchical menu (`SUPER + Z`), fzf package pickers for Arch repos and the AUR (yay), in-place updates from GitHub (`zool-update`), media codecs, PDF/image viewers, and optional LibreOffice.
 
