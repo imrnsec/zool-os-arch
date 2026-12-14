@@ -42,8 +42,8 @@ PanelWindow {
                 } catch (e) {}
             }
         }
-        Timer { interval: 600000; running: true; repeat: true; onTriggered: hijriProc.running = true }
     }
+    Timer { interval: 600000; running: true; repeat: true; onTriggered: hijriProc.running = true }
 
     Process {
         id: prayerProc
@@ -57,8 +57,8 @@ PanelWindow {
                 } catch (e) {}
             }
         }
-        Timer { interval: 30000; running: true; repeat: true; onTriggered: prayerProc.running = true }
     }
+    Timer { interval: 30000; running: true; repeat: true; onTriggered: prayerProc.running = true }
 
     // ── مساحات العمل عبر hyprctl ──
     property var workspaceIds: []
@@ -75,8 +75,8 @@ PanelWindow {
                 } catch (e) {}
             }
         }
-        Timer { interval: 2000; running: true; repeat: true; onTriggered: wsProc.running = true }
     }
+    Timer { interval: 2000; running: true; repeat: true; onTriggered: wsProc.running = true }
 
     Rectangle {
         anchors.fill: parent
