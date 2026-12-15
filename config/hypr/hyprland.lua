@@ -32,7 +32,7 @@ end
 local terminal = "zool-terminal"
 local files    = "thunar"
 local browser  = "firefox"
-local menu     = "zool-launcher-toggle"  -- wofi، أو Quickshell إن فُعِّل (zool-quickshell-toggle)
+local menu     = "zool-launcher-toggle"  -- المُشغِّل (Quickshell)
 
 -- ── ألوان الثيم الحالي (يكتبها zool-theme في ~/.config/zool/theme/hypr) ──
 local gold       = "rgba(e8b04aff)"
@@ -60,11 +60,8 @@ hl.on("hyprland.start", function()
     for _, cmd in ipairs({
         "sh -c '[ -e \"$HOME/.config/zool/lock-on-start\" ] && zool-lock'",   -- كلمة المرور عند بدء التشغيل
         "zool-wallpaper",
-        -- الشريط: Quickshell (قيد التجربة) إن فُعِّل ووُجد، وإلا Waybar كالمعتاد
-        "sh -c '[ -e \"$HOME/.config/zool/quickshell-enabled\" ] && command -v qs >/dev/null 2>&1 && qs -c zool || waybar'",
-        -- mako: فقط إذا لم يُفعَّل Quickshell (قائمه الآن يخدم org.freedesktop.Notifications
-        -- بنفسه — تشغيل خادمَي إشعارات معاً على نفس اسم DBus يسبّب تعارضاً غير مضمون النتيجة)
-        "sh -c '[ -e \"$HOME/.config/zool/quickshell-enabled\" ] || mako'",
+        -- الشريط والقوائم والإشعارات كلها Quickshell الآن (لا Waybar ولا Wofi ولا Mako)
+        "qs -c zool",
         "zool-prayer daemon",
         "hypridle",
         "zool-battery-monitor",
@@ -204,13 +201,13 @@ B(mod .. " + ALT + Space",  X("zool-menu"))            -- كما في Omarchy
 B(mod .. " + CTRL + Space", X("zool-wallpaper next"))  -- الخلفية التالية
 B(mod .. " + L",      X("zool-lock"))
 B(mod .. " + Escape", X("zool-powermenu-toggle"))
-B(mod .. " + S",      X("zool-quicksettings-toggle"))  -- الإعدادات السريعة (Quickshell فقط)
-B(mod .. " + Tab",    X("zool-workspaces-toggle"))     -- نظرة عامة على مساحات العمل (Quickshell فقط)
+B(mod .. " + S",      X("zool-quicksettings-toggle"))  -- الإعدادات السريعة
+B(mod .. " + Tab",    X("zool-workspaces-toggle"))     -- نظرة عامة على مساحات العمل
 B(mod .. " + F1",     X("zool-keys"))
 B(mod .. " + SHIFT + W", X("zool-wallpaper pick"))
-B(mod .. " + C",      X("zool-tools-toggle"))     -- الحافظة والرموز: wofi، أو Quickshell إن فُعِّل
-B(mod .. " + D",      X("zool-calendar-toggle"))       -- التقويم والوسائط والصينية (Quickshell فقط)
-B(mod .. " + A",      X("zool-notifications-toggle"))  -- مركز الإشعارات (Quickshell فقط)
+B(mod .. " + C",      X("zool-tools-toggle"))           -- الحافظة والرموز
+B(mod .. " + D",      X("zool-calendar-toggle"))        -- التقويم والوسائط والصينية
+B(mod .. " + A",      X("zool-notifications-toggle"))   -- مركز الإشعارات
 B("Print",            X("zool-screenshot region"))
 B("SHIFT + Print",    X("zool-screenshot full"))
 

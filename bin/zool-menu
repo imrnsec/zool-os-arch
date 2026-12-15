@@ -29,33 +29,24 @@ plain() {   # نص الصف بلا أيقونة ولا وسوم (سواء أعا
 }
 ACCENT="#$(sed -n 's/^active1=\([0-9a-fA-F]\{6\}\)$/\1/p' "$CFG/theme/hypr" 2>/dev/null)"; [[ $ACCENT == "#" ]] && ACCENT="#e8b04a"
 parent() { [[ $1 == *.* ]] && echo "${1%.*}" || echo root; }
-route="${1:-root}"
-while :; do
-    rows=(); map=(); title="$ROOT_TITLE"
+
+if [[ "${1:-}" == --dump ]]; then
+    # يطبع الشجرة كاملة بصيغة TSV لمن يبني واجهته الخاصة (Menu.qml مثلاً)
+    # الأعمدة: id<TAB>parent<TAB>icon<TAB>label<TAB>action<TAB>condOK(0/1)
     for i in "${!ids[@]}"; do
-        [[ ${ids[i]} == "$route" ]] && title="${labels[i]}"
-        [[ $(parent "${ids[i]}") == "$route" ]] || continue
-        [[ -n ${conds[i]} ]] && ! sh -c "${conds[i]}" >/dev/null 2>&1 && continue
-        ic=$(zool-icon "${icons[i]:-f10c}" "$ACCENT" 2>/dev/null)
-        lb=$(esc "${labels[i]}")                # الرموز & < > تكسر تنسيق wofi إن لم تُهرَّب
-        if [[ -z ${actions[i]} ]]; then rows+=("$ic   $lb  ›"); else rows+=("$ic   $lb"); fi
-        map+=("$i")
-    done
-    [[ ${#rows[@]} -gt 0 ]] || { route=$(parent "$route"); [[ $route == root && ${#ids[@]} -eq 0 ]] && exit 1; continue; }
-    [[ $route != root ]] && rows+=("$BACK")
-    n=${#rows[@]}; h=$(( n * 52 + 100 )); (( h > 640 )) && h=640
-    pick=$(printf '%s\n' "${rows[@]}" | wofi --dmenu --allow-markup --prompt "$title" --width 480 --height "$h" --columns 1 --cache-file /dev/null)
-    if [[ $? -ne 0 || -z $pick || $(plain "$pick") == "$(plain "$BACK")" ]]; then
-        [[ $route == root ]] && exit 0
-        route=$(parent "$route"); continue
-    fi
-    for j in "${!map[@]}"; do
-        if [[ $(plain "${rows[j]}") == "$(plain "$pick")" ]]; then
-            i=${map[j]}
-            if [[ -z ${actions[i]} ]]; then route="${ids[i]}"; continue 2; fi
-            setsid sh -c "${actions[i]}" >/dev/null 2>&1 &
-            exit 0
-        fi
+        ok=1
+        [[ -n ${conds[i]} ]] && { sh -c "${conds[i]}" >/dev/null 2>&1 || ok=0; }
+        printf '%s\t%s\t%s\t%s\t%s\t%s\n' "${ids[i]}" "$(parent "${ids[i]}")" "${icons[i]}" "${labels[i]}" "${actions[i]}" "$ok"
     done
     exit 0
-done
+fi
+
+# القائمة التفاعلية الآن Quickshell (Menu.qml) بدل wofi — يقرأ نفس
+# الشجرة عبر --dump أعلاه. qs -c zool يجب أن يكون يعمل بالفعل (يُشغَّل
+# تلقائياً عند الدخول، انظر hyprland.lua).
+if ! command -v qs >/dev/null 2>&1; then
+    echo "Quickshell غير مثبَّت — القائمة لا يمكن عرضها." >&2
+    notify-send "زول" "Quickshell غير مثبَّت، شغّل: yay -S quickshell-git" 2>/dev/null
+    exit 1
+fi
+exec qs -c zool ipc call menu toggle

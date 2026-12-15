@@ -1,6 +1,5 @@
-// زول OS — لوحة الإعدادات السريعة (Quickshell، المرحلة ٢)
-// تُفتح بـ: السوبر+S (عبر zool-quicksettings-toggle)، أو من لمس البطارية في الشريط.
-// غير مُختبَرة على عتاد فعلي.
+// زول OS — لوحة الإعدادات السريعة (Quickshell)
+// تُفتح بـ: السوبر+S، أو من لمس زر الترس في الشريط.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -43,6 +42,10 @@ PanelWindow {
     property bool wifiOn: true
     property bool btOn: true
     property bool dndOn: false
+    property bool wifiExpanded: false
+    property var wifiNetworks: []
+    property string connectingTo: ""
+    property string wifiError: ""
 
     Process {
         id: battProc
@@ -61,8 +64,10 @@ PanelWindow {
         battProc.running = true
         volProc.running = true
         briProc.running = true
+        wifiStatusProc.running = true
+        btStatusProc.running = true
     }
-    onVisibleChanged: if (visible) refreshAll()
+    onVisibleChanged: if (visible) refreshAll(); else panel.wifiExpanded = false
 
     Process {
         id: volProc
@@ -80,6 +85,65 @@ PanelWindow {
         stdout: StdioCollector {
             onStreamFinished: { const v = parseInt(text); if (!isNaN(v)) panel.brightnessPct = v }
         }
+    }
+    Process {
+        id: wifiStatusProc
+        command: ["sh", "-c", "nmcli radio wifi"]
+        stdout: StdioCollector { onStreamFinished: panel.wifiOn = text.trim() === "enabled" }
+    }
+    Process {
+        id: btStatusProc
+        command: ["sh", "-c", "bluetoothctl show 2>/dev/null | grep -q 'Powered: yes' && echo on || echo off"]
+        stdout: StdioCollector { onStreamFinished: panel.btOn = text.trim() === "on" }
+    }
+
+    // ── شبكات الواي فاي ──
+    function scanWifi() { wifiScanProc.running = true }
+    Process {
+        id: wifiScanProc
+        command: ["sh", "-c", "nmcli -t -f IN-USE,SSID,SIGNAL,SECURITY dev wifi list --rescan yes 2>/dev/null"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const seen = {}
+                const list = []
+                for (const line of text.split("\n")) {
+                    if (!line) continue
+                    const parts = line.split(":")
+                    const inUse = parts[0] === "*"
+                    const ssid = parts[1]
+                    const signal = parseInt(parts[2]) || 0
+                    const sec = parts.slice(3).join(":")
+                    if (!ssid || seen[ssid]) continue
+                    seen[ssid] = true
+                    list.push({ ssid, signal, secured: sec !== "" && sec !== "--", inUse })
+                }
+                list.sort((a, b) => b.signal - a.signal)
+                panel.wifiNetworks = list
+            }
+        }
+    }
+    Process {
+        id: wifiConnectProc
+        property string targetSsid: ""
+        stdout: StdioCollector {
+            onStreamFinished: { panel.connectingTo = ""; panel.scanWifi() }
+        }
+        stderr: StdioCollector {
+            onStreamFinished: {
+                if (text.trim().length > 0) panel.wifiError = "تعذّر الاتصال بـ " + wifiConnectProc.targetSsid
+                panel.connectingTo = ""
+            }
+        }
+    }
+    function connectWifi(ssid, password) {
+        panel.wifiError = ""
+        panel.connectingTo = ssid
+        wifiConnectProc.targetSsid = ssid
+        const cmd = password
+            ? ["nmcli", "dev", "wifi", "connect", ssid, "password", password]
+            : ["nmcli", "dev", "wifi", "connect", ssid]
+        wifiConnectProc.command = cmd
+        wifiConnectProc.running = true
     }
 
     Rectangle {
@@ -112,17 +176,18 @@ PanelWindow {
                 RowLayout {
                     spacing: 10
                     Icon { glyph: Icons.gear; color: Theme.sand; size: 17
-                        MouseArea { anchors.fill: parent; onClicked: { Quickshell.execDetached(["zool-settings"]); panel.visible = false } } }
+                        MouseArea { anchors.fill: parent; onClicked: { Quickshell.execDetached(["qs", "-c", "zool", "ipc", "call", "settings", "show"]); panel.visible = false } } }
                     Icon { glyph: Icons.camera; color: Theme.sand; size: 17
                         MouseArea { anchors.fill: parent; onClicked: { Quickshell.execDetached(["zool-screenshot", "region"]); panel.visible = false } } }
                     Icon { glyph: Icons.powerOff; color: Theme.terracotta; size: 17
-                        MouseArea { anchors.fill: parent; onClicked: { Quickshell.execDetached(["zool-power"]); panel.visible = false } } }
+                        MouseArea { anchors.fill: parent; onClicked: { Quickshell.execDetached(["qs", "-c", "zool", "ipc", "call", "powermenu", "toggle"]); panel.visible = false } } }
                 }
             }
 
-            // ── الصفوف ٢×٢ ──
+            // ── الصفوف ٢×٢ (مخفية أثناء عرض شبكات الواي فاي) ──
             GridLayout {
                 Layout.fillWidth: true
+                visible: !panel.wifiExpanded
                 columns: 2
                 rowSpacing: 10
                 columnSpacing: 10
@@ -130,10 +195,10 @@ PanelWindow {
 
                 Repeater {
                     model: [
-                        { name: "واي فاي", icon: Icons.wifi, on: panel.wifiOn, cmd: "nmcli radio wifi" },
-                        { name: "بلوتوث", icon: Icons.bluetooth, on: panel.btOn, cmd: "zool-blueman-launch" },
-                        { name: "عدم الإزعاج", icon: Icons.moon, on: panel.dndOn, cmd: "qs -c zool ipc call notifications toggleDnd" },
-                        { name: "الإضاءة الليلية", icon: Icons.sun, on: false, cmd: "zool-nightlight toggle" }
+                        { name: "واي فاي", icon: Icons.wifi, on: panel.wifiOn },
+                        { name: "بلوتوث", icon: Icons.bluetooth, on: panel.btOn },
+                        { name: "عدم الإزعاج", icon: Icons.moon, on: panel.dndOn },
+                        { name: "الإضاءة الليلية", icon: Icons.sun, on: false }
                     ]
                     delegate: Rectangle {
                         Layout.fillWidth: true
@@ -152,19 +217,86 @@ PanelWindow {
                         MouseArea {
                             anchors.fill: parent
                             onClicked: {
-                                if (index === 0) panel.wifiOn = !panel.wifiOn
-                                else if (index === 1) panel.btOn = !panel.btOn
-                                else if (index === 2) panel.dndOn = !panel.dndOn
-                                Quickshell.execDetached(["sh", "-c", modelData.cmd])
+                                if (index === 0) {
+                                    panel.wifiExpanded = true
+                                    panel.scanWifi()
+                                } else if (index === 1) {
+                                    panel.btOn = !panel.btOn
+                                    Quickshell.execDetached(["sh", "-c", "bluetoothctl power " + (panel.btOn ? "on" : "off")])
+                                } else if (index === 2) {
+                                    panel.dndOn = !panel.dndOn
+                                    Quickshell.execDetached(["qs", "-c", "zool", "ipc", "call", "notifications", "toggleDnd"])
+                                } else if (index === 3) {
+                                    Quickshell.execDetached(["sh", "-c", "zool-nightlight toggle"])
+                                }
                             }
                         }
                     }
                 }
             }
 
+            // ── قائمة شبكات الواي فاي ──
+            ColumnLayout {
+                Layout.fillWidth: true
+                visible: panel.wifiExpanded
+                spacing: 8
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    layoutDirection: Qt.RightToLeft
+                    Icon { glyph: Icons.search; color: Theme.sand; size: 15
+                        MouseArea { anchors.fill: parent; onClicked: panel.scanWifi() } }
+                    Text { text: "الشبكات المتاحة"; color: Theme.sand; font.pixelSize: 14; font.family: Theme.fontUI; Layout.fillWidth: true }
+                    Rectangle {
+                        width: 46; height: 26; radius: 13
+                        color: panel.wifiOn ? Theme.gold : Qt.rgba(1, 1, 1, 0.12)
+                        Rectangle {
+                            width: 20; height: 20; radius: 10; y: 3
+                            x: panel.wifiOn ? 3 : parent.width - width - 3
+                            color: Theme.night
+                            Behavior on x { NumberAnimation { duration: 120 } }
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: {
+                                panel.wifiOn = !panel.wifiOn
+                                Quickshell.execDetached(["nmcli", "radio", "wifi", panel.wifiOn ? "on" : "off"])
+                                if (panel.wifiOn) panel.scanWifi()
+                            }
+                        }
+                    }
+                    Text { text: "‹"; color: Theme.sandDim; font.pixelSize: 18
+                        MouseArea { anchors.fill: parent; onClicked: panel.wifiExpanded = false } }
+                }
+
+                Text {
+                    visible: panel.wifiError.length > 0
+                    text: panel.wifiError
+                    color: Theme.terracotta
+                    font.pixelSize: 12
+                }
+
+                ListView {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 260
+                    clip: true
+                    spacing: 4
+                    model: panel.wifiOn ? panel.wifiNetworks : []
+                    delegate: WifiRow {
+                        width: ListView.view.width
+                        ssid: modelData.ssid
+                        signalStrength: modelData.signal
+                        secured: modelData.secured
+                        inUse: modelData.inUse
+                        connecting: panel.connectingTo === modelData.ssid
+                        onConnectRequested: (pwd) => panel.connectWifi(modelData.ssid, pwd)
+                    }
+                }
+            }
+
             // ── السلايدرات ──
             Repeater {
-                model: [
+                model: panel.wifiExpanded ? [] : [
                     { label: "مستوى الصوت", val: panel.volumePct, kind: "vol" },
                     { label: "السطوع", val: panel.brightnessPct, kind: "bri" }
                 ]
@@ -209,6 +341,7 @@ PanelWindow {
             // ── ملف الطاقة ──
             RowLayout {
                 Layout.fillWidth: true
+                visible: !panel.wifiExpanded
                 layoutDirection: Qt.RightToLeft
                 spacing: 6
                 property int active: 1
@@ -239,7 +372,4 @@ PanelWindow {
             }
         }
     }
-
-    // يغلق عند النقر خارج اللوحة (نافذة شفافة كاملة الشاشة خلف اللوحة فقط أثناء الظهور لا تُستخدم هنا
-    // لتبسيط المرحلة الأولى؛ HyprlandFocusGrab أعلاه يتكفّل بالإغلاق عند فقد التركيز)
 }

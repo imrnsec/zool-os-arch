@@ -1,7 +1,3 @@
 #!/bin/sh
-# المُشغِّل: Quickshell إن كان مفعَّلاً، وإلا wofi --show drun كالمعتاد
-FLAG="${XDG_CONFIG_HOME:-$HOME/.config}/zool/quickshell-enabled"
-if [ -e "$FLAG" ] && command -v qs >/dev/null 2>&1; then
-    exec qs -c zool ipc call launcher toggle
-fi
-exec wofi --show drun
+# المُشغِّل (Quickshell)
+exec qs -c zool ipc call launcher toggle

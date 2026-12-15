@@ -13,4 +13,7 @@ ShellRoot {
     Popups {}
     Tools {}
     Notifications {}
+    Settings {}
+    Menu {}
+    Picker {}
 }

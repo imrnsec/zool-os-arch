@@ -1,5 +1,5 @@
 #!/bin/bash
-# zool-icon <رمز-سداسي> [لون] — يطبع أيقونة Nerd Font ملوّنة بلون الثيم (Pango markup) لقوائم wofi
+# zool-icon <رمز-سداسي> [لون] — يطبع أيقونة Nerd Font ملوّنة بلون الثيم (Pango markup)
 #   مثال: zool-icon f013        ← ترس بلون الثيم المميّز
 cp=$((16#${1:-f10c}))
 color="${2:-}"

@@ -66,9 +66,8 @@ apply() {
     # ── Hyprland (يقرؤه hyprland.lua) ──
     printf 'active1=%s\nactive2=%s\ninactive=%s\nnight=%s\n' "$gold" "$terracotta" "$surface2" "$night" > "$STATE/hypr"
 
-    # ── Waybar و Wofi ──
+    # ── Waybar (مُبقى فقط لمن لا يزال يشغّله يدوياً؛ الواجهة الافتراضية أصبحت Quickshell) ──
     recolor_css "$CFG/waybar/style.css"
-    recolor_css "$CFG/wofi/style.css"
 
     # ── ألوان الطرفية: يقرؤها Zool Terminal مباشرة ──
     cat > "$STATE/terminal.conf" <<EOF
@@ -128,36 +127,6 @@ EOF
 EOF
     done
 
-    # ── Mako (الإشعارات) ──
-    mkdir -p "$CFG/mako"
-    cat > "$CFG/mako/config" <<EOF
-font=IBM Plex Sans Arabic 11
-background-color=#${surface}ee
-text-color=#$sand
-border-color=#$gold
-border-size=2
-border-radius=14
-padding=16
-margin=14
-width=380
-icons=1
-max-icon-size=48
-anchor=top-right
-default-timeout=6000
-progress-color=over #${gold}55
-
-# مؤشر الصوت والسطوع (zool-osd): صغير، في الوسط أسفل الشاشة
-[app-name=zool-osd]
-anchor=bottom-center
-width=260
-margin=60
-text-alignment=center
-border-size=1
-icons=0
-
-[urgency=high]
-border-color=#$red
-EOF
     rm -f "$STATE/kitty.conf"
 
     # ── Quickshell (الشريط والقوائم المنبثقة الجديدة) ──
@@ -193,8 +162,7 @@ EOF
     if [ -n "$WAYLAND_DISPLAY" ]; then
         hyprctl reload >/dev/null 2>&1
         command -v zool-wallpaper >/dev/null && zool-wallpaper
-        makoctl reload >/dev/null 2>&1
-        pkill -USR2 -x waybar 2>/dev/null || { pkill -x waybar; hyprctl dispatch exec waybar >/dev/null 2>&1; }
+        pkill -USR2 -x waybar 2>/dev/null
         notify-send -i /usr/share/zool/logo/zool-logo-128.png -t 2500 "زول" "الثيم: $NAME" 2>/dev/null
     fi
     echo "✓ $id — $NAME"
@@ -208,11 +176,10 @@ case "${1:-pick}" in
     pick)
         cur=$(current)
         menu=$(for id in $(list); do
-                   [ "$id" = "$cur" ] && mark="●" || mark="○"
-                   printf '%s   %s   ·   %s\n' "$(zool-icon f043 "#$(toml "$(theme_dir "$id")/colors.toml" accent blue foreground)")" "$id" "$(title "$id")$( [ "$id" = "$cur" ] && echo "  ✓")"
+                   printf '%s — %s%s\n' "$id" "$(title "$id")" "$( [ "$id" = "$cur" ] && echo "  (الحالي)")"
                done)
-        pick=$(printf '%s\n' "$menu" | wofi --dmenu --allow-markup --prompt "الثيم" --width 520 --height 560 --columns 1) || exit 0
-        id=$(printf '%s' "$pick" | sed -E 's/<[^>]*>//g' | awk -F'   ' '{print $2}' | awk '{print $1}')
+        pick=$({ echo "الثيم"; printf '%s\n' "$menu"; } | zool-pick) || exit 0
+        id=$(printf '%s' "$pick" | awk -F' — ' '{print $1}')
         [ -n "$id" ] && apply "$id" ;;
     *) echo "الاستخدام: zool-theme [list|current|dir|set <اسم>]" >&2; exit 2 ;;
 esac

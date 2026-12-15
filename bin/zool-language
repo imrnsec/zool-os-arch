@@ -3,7 +3,7 @@
 conf="${XDG_CONFIG_HOME:-$HOME/.config}/zool/lang"
 case "${1:-}" in
     ar|en) lang="$1" ;;
-    "") pick=$(printf '%s\n' "العربية" "English" | wofi --dmenu --prompt "اللغة / Language" --width 360 --height 180 --columns 1) || exit 0
+    "") pick=$(printf '%s\n' "اللغة / Language" "العربية" "English" | zool-pick) || exit 0
         case "$pick" in English) lang=en ;; *) lang=ar ;; esac ;;
     get) cat "$conf" 2>/dev/null || echo ar; exit 0 ;;
     *) echo "usage: zool-language [ar|en|get]" >&2; exit 2 ;;

@@ -3,6 +3,7 @@
 lang=$(cat "${XDG_CONFIG_HOME:-$HOME/.config}/zool/lang" 2>/dev/null)
 if [ "$lang" = en ]; then
 printf '%s\n' \
+  "Keybindings" \
   "SUPER + Enter          Zool Terminal (Ctrl+Shift+T new tab)" \
   "SUPER + Space          App launcher" \
   "SUPER + Z              Zool menu (install, setup, themes, update)" \
@@ -27,14 +28,14 @@ printf '%s\n' \
   "SHIFT + Print          Screenshot the full screen" \
   "ALT + SHIFT            Switch keyboard layout (EN / Arabic)" \
   "3-finger swipe         Left/right: workspaces · down: Zool menu" \
-  "— Quickshell only (zool-quickshell-toggle) —" \
   "SUPER + S              Quick settings" \
   "SUPER + Tab            Workspaces overview" \
   "SUPER + D              Calendar / media / tray" \
   "SUPER + A              Notification center" \
-  | wofi --dmenu --prompt "Keybindings" --width 640 --height 640 --columns 1 >/dev/null
+  | zool-pick >/dev/null 2>&1 || true
 else
 printf '%s\n' \
+  "الاختصارات" \
   "SUPER + Enter          طرفية زول (Ctrl+Shift+T لسان جديد)" \
   "SUPER + Space          قائمة التطبيقات" \
   "SUPER + Z              قائمة زول (تثبيت، إعداد، ثيمات، تحديث)" \
@@ -59,10 +60,9 @@ printf '%s\n' \
   "SHIFT + Print          لقطة للشاشة كاملة" \
   "ALT + SHIFT            تبديل لغة لوحة المفاتيح (EN / عربي)" \
   "سحب بثلاث أصابع        يمين/يسار: مساحات العمل · للأسفل: قائمة زول" \
-  "— خاصة بـ Quickshell (zool-quickshell-toggle) —" \
   "SUPER + S              الإعدادات السريعة" \
   "SUPER + Tab            نظرة على مساحات العمل" \
   "SUPER + D              التقويم والوسائط والصينية" \
   "SUPER + A              مركز الإشعارات" \
-  | wofi --dmenu --prompt "الاختصارات" --width 640 --height 640 --columns 1 >/dev/null
+  | zool-pick >/dev/null 2>&1 || true
 fi

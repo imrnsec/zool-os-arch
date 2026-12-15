@@ -1,0 +1,10 @@
+#!/bin/sh
+# zool-quickshell-restart — يعيد تشغيل الشريط والقوائم (Quickshell) بعد خطأ أو تعديل
+# شغّله بنفسك في طرفية (بدون pkill أولاً) لرؤية رسائل الخطأ كاملة عند التشخيص:
+#   qs -c zool
+pkill -x qs 2>/dev/null
+pkill -x quickshell 2>/dev/null
+sleep 0.3
+(qs -c zool >/tmp/zool-quickshell.log 2>&1 &disown) 2>/dev/null \
+    || (quickshell -c zool >/tmp/zool-quickshell.log 2>&1 &disown) 2>/dev/null
+echo "أُعيد تشغيل Quickshell. سجلّ الأخطاء إن وُجد: /tmp/zool-quickshell.log"

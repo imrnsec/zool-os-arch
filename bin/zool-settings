@@ -1,0 +1,3 @@
+#!/bin/sh
+# نافذة الإعدادات (Quickshell)
+exec qs -c zool ipc call settings toggle

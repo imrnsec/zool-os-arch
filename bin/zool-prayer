@@ -6,7 +6,7 @@
   zool-prayer hijri     خرج JSON لوحدة waybar (التاريخ الهجري)
   zool-prayer list      طباعة أوقات اليوم
   zool-prayer daemon    إشعار عند دخول كل وقت (يُشغَّل مع الجلسة)
-  zool-prayer city      اختيار المدينة من قائمة (wofi)
+  zool-prayer city      اختيار المدينة من قائمة (Quickshell)
   zool-prayer config    فتح ملف الإعداد
 
 الإعداد: ~/.config/zool/prayer.conf  (خط العرض/الطول وطريقة الحساب)
@@ -317,14 +317,13 @@ def cmd_daemon():
 
 
 def cmd_city():
-    items = "\n".join(CITIES.keys())
+    items = "اختر المدينة\n" + "\n".join(CITIES.keys())
     try:
-        out = subprocess.run(
-            ["wofi", "--dmenu", "--prompt", "اختر المدينة", "--width", "420", "--height", "460"],
-            input=items, capture_output=True, text=True, check=False).stdout.strip()
+        res = subprocess.run(["zool-pick"], input=items, capture_output=True, text=True, check=False)
+        out = res.stdout.strip()
     except FileNotFoundError:
-        print("wofi غير موجود"); return
-    if out not in CITIES:
+        print("zool-pick غير موجود (Quickshell مطلوب)"); return
+    if res.returncode != 0 or out not in CITIES:
         return
     lat, lng = CITIES[out]
     load_conf()

@@ -1,8 +1,3 @@
 #!/bin/sh
-# الحافظة ولوحة الرموز: Quickshell إن فُعِّل، وإلا نفس السلوك القديم
-# (cliphist عبر wofi) الموجود على SUPER+C
-FLAG="${XDG_CONFIG_HOME:-$HOME/.config}/zool/quickshell-enabled"
-if [ -e "$FLAG" ] && command -v qs >/dev/null 2>&1; then
-    exec qs -c zool ipc call tools toggle
-fi
-exec sh -c 'cliphist list | wofi --dmenu | cliphist decode | wl-copy'
+# الحافظة ولوحة الرموز (Quickshell)
+exec qs -c zool ipc call tools toggle

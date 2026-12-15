@@ -79,7 +79,7 @@ docker run --privileged --rm -v "$PWD":/zool -w /zool archlinux \
 ├── default/                    ← الافتراضيات → /usr/share/zool/default (menu.conf)
 ├── migrations/                 ← ترحيلات تُنفَّذ مرة واحدة عند zool-update
 ├── bin/                        ← أوامر زول  → /usr/local/bin  (zool-menu · zool-install · zool-prayer · …)
-├── config/                     ← إعدادات المستخدم → /etc/skel/.config  (hypr · waybar · wofi · mako · gtk · fastfetch)
+├── config/                     ← إعدادات المستخدم → /etc/skel/.config  (hypr · quickshell · waybar · gtk · fastfetch)
 ├── etc/                        ← إعدادات النظام → /etc  (الجلسة · systemd · mkinitcpio · plymouth · fonts)
 ├── share/                      ← → /usr/share  (zool: الشعار والخلفيات · plymouth · sddm · fonts · applications)
 ├── local-share/                ← → /usr/local/share

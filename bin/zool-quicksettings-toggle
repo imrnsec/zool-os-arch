@@ -1,6 +1,3 @@
 #!/bin/sh
-# يفتح لوحة الإعدادات السريعة في Quickshell إن كان مفعَّلاً، وإلا لا يفعل شيئاً
-# (لا توجد لوحة إعدادات سريعة مكافئة في النظام القديم القائم على Waybar)
-FLAG="${XDG_CONFIG_HOME:-$HOME/.config}/zool/quickshell-enabled"
-[ -e "$FLAG" ] && command -v qs >/dev/null 2>&1 && exec qs -c zool ipc call quicksettings toggle
-exit 0
+# الإعدادات السريعة (Quickshell)
+exec qs -c zool ipc call quicksettings toggle

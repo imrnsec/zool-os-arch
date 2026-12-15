@@ -1,0 +1,36 @@
+#!/bin/bash
+# زول — قائمة اختيار عامة عبر Quickshell، بديل كامل عن wofi --dmenu
+# الاستخدام: السطر الأول من stdin = العنوان، وبقية الأسطر = الخيارات
+#            zool-pick <<EOF
+#            العنوان
+#            خيار 1
+#            خيار 2
+#            EOF
+# يطبع الخيار المُختار على stdout، ويخرج بـ1 بدون طباعة إذا أُلغي الاختيار.
+set -euo pipefail
+
+if ! command -v qs >/dev/null 2>&1; then
+    echo "Quickshell غير مثبَّت — لا يمكن عرض القائمة." >&2
+    exit 1
+fi
+
+req="$(mktemp /tmp/zool-pick-req.XXXXXX)"
+resp="$(mktemp -u /tmp/zool-pick-resp.XXXXXX)"
+cat > "$req"
+
+cleanup() { rm -f "$req" "$resp"; }
+trap cleanup EXIT
+
+qs -c zool ipc call picker open "$req" "$resp" >/dev/null 2>&1
+
+# ينتظر حتى يختار المستخدم (قد يطول، هذا طبيعي لقائمة تفاعلية)
+while [ ! -e "$resp" ]; do sleep 0.05; done
+sleep 0.05
+
+choice="$(cat "$resp" 2>/dev/null || true)"
+
+if [ -z "$choice" ] || [ "$choice" = "__CANCELLED__" ]; then
+    exit 1
+fi
+
+printf '%s\n' "$choice"

@@ -1,7 +1,3 @@
 #!/bin/sh
-# قائمة الطاقة: Quickshell إن كان مفعَّلاً، وإلا zool-power (wofi) كالمعتاد
-FLAG="${XDG_CONFIG_HOME:-$HOME/.config}/zool/quickshell-enabled"
-if [ -e "$FLAG" ] && command -v qs >/dev/null 2>&1; then
-    exec qs -c zool ipc call powermenu toggle
-fi
-exec zool-power
+# قائمة الطاقة (Quickshell)
+exec qs -c zool ipc call powermenu toggle

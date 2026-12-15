@@ -27,7 +27,7 @@ case "${1:-}" in
     pick)
         list=$(images); [ -n "$list" ] || exit 0
         names=$(printf '%s\n' "$list" | while read -r p; do basename "$p"; done)
-        pick=$(printf '%s\n' "$names" | wofi --dmenu --prompt "الخلفية" --width 480 --height 420 --columns 1) || exit 0
+        pick=$({ printf '%s\n' "الخلفية"; printf '%s\n' "$names"; } | zool-pick) || exit 0
         path=$(printf '%s\n' "$list" | grep -F "/$pick" | head -1)
         [ -f "$path" ] && save "$path" ;;
     next)
