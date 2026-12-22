@@ -1,3 +1,4 @@
 module zool
 singleton Theme 1.0 Theme.qml
 singleton Icons 1.0 Icons.qml
+singleton Prefs 1.0 Prefs.qml

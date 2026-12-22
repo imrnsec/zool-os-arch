@@ -27,13 +27,16 @@ PanelWindow {
 
     Timer {
         interval: 1000; running: true; repeat: true; triggeredOnStart: true
-        onTriggered: clockText.text = toArabicDigits(Qt.formatTime(new Date(), "hh:mm"))
+        onTriggered: {
+            const t = Qt.formatTime(new Date(), "hh:mm")
+            clockText.text = Prefs.arabicNumerals ? toArabicDigits(t) : t
+        }
     }
 
     Process {
         id: hijriProc
         command: ["zool-prayer", "hijri"]
-        running: true
+        running: Prefs.hijri
         stdout: SplitParser {
             onRead: data => {
                 try {
@@ -43,7 +46,7 @@ PanelWindow {
             }
         }
     }
-    Timer { interval: 600000; running: true; repeat: true; onTriggered: hijriProc.running = true }
+    Timer { interval: 600000; running: Prefs.hijri; repeat: true; onTriggered: hijriProc.running = true }
 
     Process {
         id: prayerProc
@@ -149,7 +152,7 @@ PanelWindow {
                 RowLayout {
                     Layout.alignment: Qt.AlignHCenter
                     spacing: 10
-                    Text { id: hijriText; color: Theme.goldLight; font.family: Theme.fontUI; font.pixelSize: 11 }
+                    Text { id: hijriText; visible: Prefs.hijri; color: Theme.goldLight; font.family: Theme.fontUI; font.pixelSize: 11 }
                     Text { id: prayerText; color: Theme.tealLight; font.family: Theme.fontUI; font.pixelSize: 11 }
                 }
             }

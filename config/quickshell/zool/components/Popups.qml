@@ -32,7 +32,7 @@ PanelWindow {
     HyprlandFocusGrab { windows: [panel]; active: panel.visible; onCleared: panel.visible = false }
 
     readonly property var arabicDigits: ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"]
-    function ar(n) { return String(n).replace(/[0-9]/g, d => arabicDigits[+d]) }
+    function ar(n) { return Prefs.arabicNumerals ? String(n).replace(/[0-9]/g, d => arabicDigits[+d]) : String(n) }
 
     property date shownMonth: new Date()
     property string hijriToday: ""
@@ -54,7 +54,7 @@ PanelWindow {
         panel.days = list
     }
     Component.onCompleted: buildGrid()
-    onVisibleChanged: if (visible) { buildGrid(); hijriProc.running = true; playerProc.running = true }
+    onVisibleChanged: if (visible) { buildGrid(); if (Prefs.hijri) hijriProc.running = true; playerProc.running = true }
 
     Process {
         id: hijriProc
@@ -105,7 +105,7 @@ PanelWindow {
                             text: Qt.formatDate(panel.shownMonth, "MMMM yyyy")
                             color: Theme.sand; font.family: Theme.fontHead; font.bold: true; font.pixelSize: 18
                         }
-                        Text { text: panel.hijriToday; color: Theme.goldLight; font.pixelSize: 12; font.family: Theme.fontUI }
+                        Text { visible: Prefs.hijri; text: panel.hijriToday; color: Theme.goldLight; font.pixelSize: 12; font.family: Theme.fontUI }
                     }
                     Item { Layout.fillWidth: true }
                     Text { text: "‹"; color: Theme.sand; font.pixelSize: 18
