@@ -31,8 +31,11 @@ PanelWindow {
     MouseArea { anchors.fill: parent; onClicked: panel.visible = false }
 
     property int page: 0
-    readonly property var pageNames: ["المظهر والسمات", "الشبكة", "اللغة ولوحة المفاتيح", "مواقيت الصلاة", "حول النظام"]
-    readonly property var pageIcons: [Icons.sun, Icons.wifi, Icons.gear, Icons.moon, Icons.gear]
+    readonly property var pageNames: ["المظهر والسمات", "الشبكة", "البلوتوث", "الصوت", "العرض والسطوع", "اللغة ولوحة المفاتيح", "مواقيت الصلاة", "حول النظام"]
+    readonly property var pageIcons: [Icons.sun, Icons.wifi, Icons.bluetooth, Icons.speakerHigh, Icons.sun, Icons.gear, Icons.moon, Icons.gear]
+
+    property bool btOn: false
+    property bool nightlightOn: false
 
     property string currentTheme: ""
     property var themeList: []
@@ -54,6 +57,8 @@ PanelWindow {
         netActiveProc.running = true
         netListProc.running = true
         prayerCityProc.running = true
+        btStatusProc.running = true
+        nightlightProc.running = true
     }
     onVisibleChanged: if (visible) reloadAll()
 
@@ -65,6 +70,16 @@ PanelWindow {
         stdout: StdioCollector { onStreamFinished: panel.effectsMode = text.trim() || "full" } }
     Process { id: langProc; command: ["zool-language", "get"]
         stdout: StdioCollector { onStreamFinished: panel.currentLang = text.trim() || "ar" } }
+    Process {
+        id: btStatusProc
+        command: ["sh", "-c", "bluetoothctl show 2>/dev/null | grep -q 'Powered: yes' && echo on || echo off"]
+        stdout: StdioCollector { onStreamFinished: panel.btOn = text.trim() === "on" }
+    }
+    Process {
+        id: nightlightProc
+        command: ["sh", "-c", "pgrep -x hyprsunset >/dev/null && echo on || echo off"]
+        stdout: StdioCollector { onStreamFinished: panel.nightlightOn = text.trim() === "on" }
+    }
     Process {
         id: netActiveProc
         command: ["sh", "-c", "nmcli -t -f NAME,TYPE con show --active 2>/dev/null"]
@@ -358,12 +373,66 @@ PanelWindow {
                     }
                 }
 
-                // صفحة ٢: اللغة ولوحة المفاتيح — نفس بطاقتي اللغة والمفاتيح بعرض كامل
+                // صفحة ٢: البلوتوث
+                ColumnLayout {
+                    anchors.fill: parent
+                    anchors.margins: 24
+                    spacing: 14
+                    visible: panel.page === 2
+                    Text { text: "البلوتوث"; color: Theme.sand; font.family: Theme.fontHead; font.bold: true; font.pixelSize: 20 }
+                    RowLayout {
+                        Layout.fillWidth: true; layoutDirection: Qt.RightToLeft
+                        Text { text: "تشغيل البلوتوث"; color: Theme.sand; font.pixelSize: 14; font.family: Theme.fontUI; Layout.fillWidth: true }
+                        ToggleSwitch {
+                            on: panel.btOn
+                            onToggled: { panel.btOn = !panel.btOn; Quickshell.execDetached(["bluetoothctl", "power", panel.btOn ? "on" : "off"]) }
+                        }
+                    }
+                    Rectangle {
+                        Layout.preferredWidth: 220; Layout.preferredHeight: 40; radius: 12; color: Theme.gold
+                        Text { anchors.centerIn: parent; text: "فتح مدير البلوتوث"; color: Theme.night; font.pixelSize: 13 }
+                        MouseArea { anchors.fill: parent; onClicked: Quickshell.execDetached(["zool-blueman-launch"]) }
+                    }
+                }
+
+                // صفحة ٣: الصوت
+                ColumnLayout {
+                    anchors.fill: parent
+                    anchors.margins: 24
+                    spacing: 14
+                    visible: panel.page === 3
+                    Text { text: "الصوت"; color: Theme.sand; font.family: Theme.fontHead; font.bold: true; font.pixelSize: 20 }
+                    Text { text: "تحكّم كامل في مستوى الصوت ومخارجه متوفر في لوحة الإعدادات السريعة (السوبر+S)."; color: Theme.sandDim; font.pixelSize: 13; wrapMode: Text.WordWrap }
+                    Rectangle {
+                        Layout.preferredWidth: 220; Layout.preferredHeight: 40; radius: 12; color: Theme.gold
+                        Text { anchors.centerIn: parent; text: "فتح مزيج الصوت pavucontrol"; color: Theme.night; font.pixelSize: 13 }
+                        MouseArea { anchors.fill: parent; onClicked: Quickshell.execDetached(["sh", "-c", "command -v pavucontrol >/dev/null && pavucontrol || true"]) }
+                    }
+                }
+
+                // صفحة ٤: العرض والسطوع
+                ColumnLayout {
+                    anchors.fill: parent
+                    anchors.margins: 24
+                    spacing: 14
+                    visible: panel.page === 4
+                    Text { text: "العرض والسطوع"; color: Theme.sand; font.family: Theme.fontHead; font.bold: true; font.pixelSize: 20 }
+                    RowLayout {
+                        Layout.fillWidth: true; layoutDirection: Qt.RightToLeft
+                        Text { text: "الإضاءة الليلية"; color: Theme.sand; font.pixelSize: 14; font.family: Theme.fontUI; Layout.fillWidth: true }
+                        ToggleSwitch {
+                            on: panel.nightlightOn
+                            onToggled: { panel.nightlightOn = !panel.nightlightOn; Quickshell.execDetached(["zool-nightlight", panel.nightlightOn ? "on" : "off"]) }
+                        }
+                    }
+                }
+
+                // صفحة ٥: اللغة ولوحة المفاتيح
                 RowLayout {
                     anchors.fill: parent
                     anchors.margins: 24
                     spacing: 16
-                    visible: panel.page === 2
+                    visible: panel.page === 5
                     layoutDirection: Qt.RightToLeft
                     Rectangle {
                         Layout.preferredWidth: 220; Layout.preferredHeight: 40; radius: 12; color: Theme.gold
@@ -372,12 +441,12 @@ PanelWindow {
                     }
                 }
 
-                // صفحة ٣: مواقيت الصلاة
+                // صفحة ٦: مواقيت الصلاة
                 ColumnLayout {
                     anchors.fill: parent
                     anchors.margins: 24
                     spacing: 14
-                    visible: panel.page === 3
+                    visible: panel.page === 6
                     Text { text: "مواقيت الصلاة"; color: Theme.sand; font.family: Theme.fontHead; font.bold: true; font.pixelSize: 20 }
                     Text { text: panel.prayerCity ? ("المدينة الحالية: " + panel.prayerCity) : "لم تُحدَّد مدينة بعد"; color: Theme.sandDim; font.pixelSize: 13 }
                     Rectangle {
@@ -387,12 +456,12 @@ PanelWindow {
                     }
                 }
 
-                // صفحة ٤: حول النظام
+                // صفحة ٧: حول النظام
                 ColumnLayout {
                     anchors.fill: parent
                     anchors.margins: 24
                     spacing: 10
-                    visible: panel.page === 4
+                    visible: panel.page === 7
                     Text { text: "حول النظام"; color: Theme.sand; font.family: Theme.fontHead; font.bold: true; font.pixelSize: 20 }
                     Text { text: "زول OS — Zool OS"; color: Theme.sand; font.pixelSize: 14 }
                     Text { id: verText; text: "جارٍ القراءة…"; color: Theme.sandDim; font.pixelSize: 13
