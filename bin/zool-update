@@ -69,6 +69,7 @@ system_apply() {
     r=$(remote) || die "تعذر الاتصال بـ GitHub — تأكد من الإنترنت"
     branch=${r% *}; sha=${r#* }
     rm -rf "$SRC"; mkdir -p "$CACHE" "$STATE/migrations"
+    chmod 755 "$STATE" "$STATE/migrations" 2>/dev/null || true
     local tarball="$CACHE/zool-update.tar.gz"
     echo "  الفرع: $branch — تنزيل الملفات…"
     "${CURL[@]}" --max-time 120 \
@@ -117,22 +118,40 @@ system_apply() {
 }
 
 # ── الجزء الخاص بالمستخدم: تحديث ~/.config دون مسّ ما عدّله ──
+# يعتمد على "دفتر" (manifest) بصمات (hash) آخر نسخة نشرناها لكل ملف، بدل
+# الاعتماد فقط على نسخة قديمة مخبّأة قد تُصبح غير موثوقة إن توقّفت عن
+# التطابق مرة واحدة — وهذا بالضبط ما كان يجعل تحديثات حرجة (مثل تفعيل
+# Quickshell إلزامياً في hyprland.lua) تُحفَظ كـ"معدَّل يدوياً" إلى الأبد
+# حتى لو المستخدم لم يُعدِّل الملف فعلياً، فتظهر وكأن "لا شيء تغيّر".
 user_apply() {
     local new="$SRC/config" old="$CACHE/skel-old" cfg="${XDG_CONFIG_HOME:-$HOME/.config}" rel kept=()
     [ -d "$new" ] || return 0
+    local manifest="$STATE/config-manifest" tmp_manifest
+    tmp_manifest=$(mktemp)
     while IFS= read -r -d '' f; do
         rel=${f#"$new"/}
-        local u="$cfg/$rel"
+        local u="$cfg/$rel" new_hash cur_hash prev_hash
+        new_hash=$(sha256sum "$f" | cut -d' ' -f1)
+        prev_hash=$(awk -F'\t' -v r="$rel" '$2==r{h=$1} END{print h}' "$manifest" 2>/dev/null)
         if [ ! -e "$u" ] || [[ " $MANAGED " == *" $rel "* ]]; then
             install -D -m 644 "$f" "$u"
-        elif cmp -s "$u" "$f"; then
-            :
-        elif [ -f "$old/$rel" ] && cmp -s "$u" "$old/$rel"; then
-            install -D -m 644 "$f" "$u"
         else
-            kept+=("$rel")
+            cur_hash=$(sha256sum "$u" | cut -d' ' -f1)
+            if [ "$cur_hash" = "$new_hash" ]; then
+                :   # مطابق أصلاً
+            elif [ -n "$prev_hash" ] && [ "$cur_hash" = "$prev_hash" ]; then
+                install -D -m 644 "$f" "$u"   # لم تُعدِّله منذ آخر تحديث مسجَّل
+            elif [ -z "$prev_hash" ] && [ -f "$old/$rel" ] && cmp -s "$u" "$old/$rel"; then
+                install -D -m 644 "$f" "$u"   # أول مرة يُسجَّل فيها هذا الملف، ومطابق للنسخة الافتراضية السابقة
+            else
+                kept+=("$rel")
+            fi
         fi
+        printf '%s\t%s\n' "$new_hash" "$rel" >> "$tmp_manifest"
     done < <(find "$new" -type f -print0)
+    # $STATE مملوك لـ root (أُنشئ داخل system_apply)؛ نستخدم sudo لحفظ الدفتر
+    sudo install -D -m 644 "$tmp_manifest" "$manifest" 2>/dev/null || true
+    rm -f "$tmp_manifest"
     if command -v zool-theme >/dev/null; then zool-theme set "$(zool-theme current)" >/dev/null 2>&1 || true; fi
     [ -n "${WAYLAND_DISPLAY:-}" ] && hyprctl reload >/dev/null 2>&1
     if [ "${#kept[@]}" -gt 0 ]; then
