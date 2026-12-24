@@ -55,7 +55,33 @@ try("monitor", function()
     hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 end)
 
--- ── البرامج التي تبدأ مع الجلسة (أولاً، حتى تعمل مهما حدث بعدها) ──
+-- ── لغة الواجهة (zool-language): العربية تجعل البرامج كلها من اليمين لليسار ──
+-- (لازم تُضبَط قبل قسم autostart أدناه، وإلا تبدأ البرامج قبل اكتمال البيئة)
+pcall(function()
+    local f = io.open((os.getenv("HOME") or "") .. "/.config/zool/lang", "r")
+    if not f then return end
+    local v = (f:read("*l") or ""):gsub("%s+", "")
+    f:close()
+    if v == "ar" then
+        hl.env("LANG", "ar_SD.UTF-8"); hl.env("LANGUAGE", "ar")
+    elseif v == "en" then
+        hl.env("LANG", "en_US.UTF-8"); hl.env("LANGUAGE", "en")
+    end
+end)
+
+-- ── البيئة ──
+-- لازم تُضبَط قبل قسم autostart أدناه: Quickshell (qs) يحتاج QT_QPA_PLATFORM
+-- مضبوطاً على wayland قبل أن يبدأ، وإلا يسقط Qt إلى xcb فيفشل بخطأ مضلِّل
+-- (xcb-cursor0) على نظام Wayland بحت لا يوجد فيه X11 إطلاقاً.
+try("env", function()
+    hl.env("XCURSOR_SIZE", "24")
+    hl.env("XCURSOR_THEME", "Adwaita")
+    hl.env("MOZ_ENABLE_WAYLAND", "1")
+    hl.env("QT_QPA_PLATFORM", "wayland;xcb")
+    hl.env("XDG_SESSION_TYPE", "wayland")
+end)
+
+-- ── البرامج التي تبدأ مع الجلسة (بعد ضبط البيئة أعلاه مباشرةً) ──
 hl.on("hyprland.start", function()
     for _, cmd in ipairs({
         "sh -c '[ -e \"$HOME/.config/zool/lock-on-start\" ] && zool-lock'",   -- كلمة المرور عند بدء التشغيل
@@ -76,28 +102,6 @@ hl.on("hyprland.start", function()
     }) do
         try("autostart " .. cmd, function() hl.exec_cmd(cmd) end)
     end
-end)
-
--- ── لغة الواجهة (zool-language): العربية تجعل البرامج كلها من اليمين لليسار ──
-pcall(function()
-    local f = io.open((os.getenv("HOME") or "") .. "/.config/zool/lang", "r")
-    if not f then return end
-    local v = (f:read("*l") or ""):gsub("%s+", "")
-    f:close()
-    if v == "ar" then
-        hl.env("LANG", "ar_SD.UTF-8"); hl.env("LANGUAGE", "ar")
-    elseif v == "en" then
-        hl.env("LANG", "en_US.UTF-8"); hl.env("LANGUAGE", "en")
-    end
-end)
-
--- ── البيئة ──
-try("env", function()
-    hl.env("XCURSOR_SIZE", "24")
-    hl.env("XCURSOR_THEME", "Adwaita")
-    hl.env("MOZ_ENABLE_WAYLAND", "1")
-    hl.env("QT_QPA_PLATFORM", "wayland;xcb")
-    hl.env("XDG_SESSION_TYPE", "wayland")
 end)
 
 -- ── وضع المؤثرات: light (الافتراضي، للأجهزة الضعيفة) أو full ──

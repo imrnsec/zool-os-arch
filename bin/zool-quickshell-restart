@@ -1,10 +1,19 @@
 #!/bin/sh
 # zool-quickshell-restart — يعيد تشغيل الشريط والقوائم (Quickshell) بعد خطأ أو تعديل
 # شغّله بنفسك في طرفية (بدون pkill أولاً) لرؤية رسائل الخطأ كاملة عند التشخيص:
-#   qs -c zool
+#   QT_QPA_PLATFORM=wayland qs -c zool
 pkill -x qs 2>/dev/null
 pkill -x quickshell 2>/dev/null
 sleep 0.3
-(qs -c zool >/tmp/zool-quickshell.log 2>&1 &disown) 2>/dev/null \
-    || (quickshell -c zool >/tmp/zool-quickshell.log 2>&1 &disown) 2>/dev/null
+
+if [ -z "$WAYLAND_DISPLAY" ]; then
+    echo "تحذير: WAYLAND_DISPLAY غير مضبوط في هذه الطرفية — Quickshell يحتاج جلسة Wayland فعلية (Hyprland)." >&2
+fi
+
+# نفرض wayland صراحةً هنا (بدل القائمة الاحتياطية wayland;xcb في hyprland.lua)
+# لأن بعض الأطراف (مثلاً طرفية مفتوحة يدوياً) قد لا ترث بيئة Hyprland بشكل
+# كامل فيسقط Qt إلى xcb الذي لا يعمل أصلاً على نظام Wayland بحت فيفشل بخطأ
+# مضلِّل (xcb-cursor0) يخفي السبب الحقيقي.
+(QT_QPA_PLATFORM=wayland qs -c zool >/tmp/zool-quickshell.log 2>&1 &disown) 2>/dev/null \
+    || (QT_QPA_PLATFORM=wayland quickshell -c zool >/tmp/zool-quickshell.log 2>&1 &disown) 2>/dev/null
 echo "أُعيد تشغيل Quickshell. سجلّ الأخطاء إن وُجد: /tmp/zool-quickshell.log"
