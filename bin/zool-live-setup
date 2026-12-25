@@ -7,3 +7,13 @@ if ! id zool >/dev/null 2>&1; then
     passwd -d zool >/dev/null
 fi
 install -d -o zool -g zool /home/zool/Pictures /home/zool/Downloads /home/zool/Documents
+
+# بناء ذاكرة أيقونات Papirus-Dark/Adwaita مسبقاً، حتى تظهر أيقونات القائمة
+# والمُشغِّل (Quickshell) صحيحة من أول إقلاع بدل ما تتولَّد ببطء أول مرة
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+    for theme in Papirus-Dark Adwaita hicolor; do
+        dir="/usr/share/icons/$theme"
+        [ -d "$dir" ] && gtk-update-icon-cache -f -t "$dir" >/dev/null 2>&1
+    done
+fi
+fc-cache -f >/dev/null 2>&1 || true
