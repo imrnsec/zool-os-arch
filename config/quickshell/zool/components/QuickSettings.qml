@@ -46,6 +46,9 @@ PanelWindow {
     property var wifiNetworks: []
     property string connectingTo: ""
     property string wifiError: ""
+    property bool btExpanded: false
+    property var btDevices: []
+    property string btBusyMac: ""
 
     Process {
         id: battProc
@@ -67,7 +70,7 @@ PanelWindow {
         wifiStatusProc.running = true
         btStatusProc.running = true
     }
-    onVisibleChanged: if (visible) refreshAll(); else panel.wifiExpanded = false
+    onVisibleChanged: if (visible) refreshAll(); else { panel.wifiExpanded = false; panel.btExpanded = false }
 
     Process {
         id: volProc
@@ -146,6 +149,61 @@ PanelWindow {
         wifiConnectProc.running = true
     }
 
+    // ── أجهزة البلوتوث ──
+    function scanBt() { btScanProc.running = true }
+    Process {
+        id: btScanProc
+        // مسح لمدة قصيرة + قائمة الأجهزة المعروفة والمتصلة حالياً معاً
+        command: ["sh", "-c",
+            "bluetoothctl --timeout 4 scan on >/dev/null 2>&1; " +
+            "bluetoothctl devices; echo '---PAIRED---'; bluetoothctl devices Paired 2>/dev/null; " +
+            "echo '---CONNECTED---'; bluetoothctl devices Connected 2>/dev/null"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const sections = text.split(/---PAIRED---|---CONNECTED---/)
+                const all = sections[0] || ""
+                const paired = sections[1] || ""
+                const connected = sections[2] || ""
+                function macsOf(block) {
+                    const s = {}
+                    for (const line of block.split("\n")) {
+                        const m = line.match(/Device\s+([0-9A-Fa-f:]{17})/)
+                        if (m) s[m[1]] = true
+                    }
+                    return s
+                }
+                const pairedSet = macsOf(paired)
+                const connectedSet = macsOf(connected)
+                const list = []
+                const seen = {}
+                for (const line of all.split("\n")) {
+                    const m = line.match(/Device\s+([0-9A-Fa-f:]{17})\s+(.*)$/)
+                    if (!m || seen[m[1]]) continue
+                    seen[m[1]] = true
+                    list.push({ mac: m[1], name: m[2] || m[1], paired: !!pairedSet[m[1]], connected: !!connectedSet[m[1]] })
+                }
+                // المتصل أولاً، ثم المقترن، ثم البقية
+                list.sort((a, b) => (b.connected - a.connected) || (b.paired - a.paired))
+                panel.btDevices = list
+            }
+        }
+    }
+    Process {
+        id: btActionProc
+        property string targetMac: ""
+        stdout: StdioCollector { onStreamFinished: { panel.btBusyMac = ""; panel.scanBt() } }
+        stderr: StdioCollector { onStreamFinished: panel.btBusyMac = "" }
+    }
+    function btAction(mac, paired, connected) {
+        panel.btBusyMac = mac
+        btActionProc.targetMac = mac
+        const cmd = connected
+            ? ["bluetoothctl", "disconnect", mac]
+            : ["sh", "-c", "bluetoothctl pair " + mac + "; bluetoothctl trust " + mac + "; bluetoothctl connect " + mac]
+        btActionProc.command = cmd
+        btActionProc.running = true
+    }
+
     Rectangle {
         id: content
         anchors.fill: parent
@@ -184,10 +242,10 @@ PanelWindow {
                 }
             }
 
-            // ── الصفوف ٢×٢ (مخفية أثناء عرض شبكات الواي فاي) ──
+            // ── الصفوف ٢×٢ (مخفية أثناء عرض شبكات الواي فاي أو أجهزة البلوتوث) ──
             GridLayout {
                 Layout.fillWidth: true
-                visible: !panel.wifiExpanded
+                visible: !panel.wifiExpanded && !panel.btExpanded
                 columns: 2
                 rowSpacing: 10
                 columnSpacing: 10
@@ -221,8 +279,12 @@ PanelWindow {
                                     panel.wifiExpanded = true
                                     panel.scanWifi()
                                 } else if (index === 1) {
-                                    panel.btOn = !panel.btOn
-                                    Quickshell.execDetached(["sh", "-c", "bluetoothctl power " + (panel.btOn ? "on" : "off")])
+                                    panel.btExpanded = true
+                                    if (!panel.btOn) {
+                                        panel.btOn = true
+                                        Quickshell.execDetached(["sh", "-c", "bluetoothctl power on"])
+                                    }
+                                    panel.scanBt()
                                 } else if (index === 2) {
                                     panel.dndOn = !panel.dndOn
                                     Quickshell.execDetached(["qs", "-c", "zool", "ipc", "call", "notifications", "toggleDnd"])
@@ -294,9 +356,61 @@ PanelWindow {
                 }
             }
 
+            // ── قائمة أجهزة البلوتوث ──
+            ColumnLayout {
+                Layout.fillWidth: true
+                visible: panel.btExpanded
+                spacing: 8
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    layoutDirection: Qt.RightToLeft
+                    Icon { glyph: Icons.search; color: Theme.sand; size: 15
+                        MouseArea { anchors.fill: parent; onClicked: panel.scanBt() } }
+                    Text { text: "أجهزة البلوتوث"; color: Theme.sand; font.pixelSize: 14; font.family: Theme.fontUI; Layout.fillWidth: true }
+                    Rectangle {
+                        width: 46; height: 26; radius: 13
+                        color: panel.btOn ? Theme.gold : Qt.rgba(1, 1, 1, 0.12)
+                        Rectangle {
+                            width: 20; height: 20; radius: 10; y: 3
+                            x: panel.btOn ? 3 : parent.width - width - 3
+                            color: Theme.night
+                            Behavior on x { NumberAnimation { duration: 120 } }
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: {
+                                panel.btOn = !panel.btOn
+                                Quickshell.execDetached(["sh", "-c", "bluetoothctl power " + (panel.btOn ? "on" : "off")])
+                                if (panel.btOn) panel.scanBt(); else panel.btDevices = []
+                            }
+                        }
+                    }
+                    Text { text: "‹"; color: Theme.sandDim; font.pixelSize: 18
+                        MouseArea { anchors.fill: parent; onClicked: panel.btExpanded = false } }
+                }
+
+                ListView {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 260
+                    clip: true
+                    spacing: 4
+                    model: panel.btOn ? panel.btDevices : []
+                    delegate: BluetoothRow {
+                        width: ListView.view.width
+                        mac: modelData.mac
+                        name: modelData.name
+                        paired: modelData.paired
+                        connected: modelData.connected
+                        busy: panel.btBusyMac === modelData.mac
+                        onActionRequested: panel.btAction(modelData.mac, modelData.paired, modelData.connected)
+                    }
+                }
+            }
+
             // ── السلايدرات ──
             Repeater {
-                model: panel.wifiExpanded ? [] : [
+                model: (panel.wifiExpanded || panel.btExpanded) ? [] : [
                     { label: "مستوى الصوت", val: panel.volumePct, kind: "vol" },
                     { label: "السطوع", val: panel.brightnessPct, kind: "bri" }
                 ]
@@ -341,7 +455,7 @@ PanelWindow {
             // ── ملف الطاقة ──
             RowLayout {
                 Layout.fillWidth: true
-                visible: !panel.wifiExpanded
+                visible: !panel.wifiExpanded && !panel.btExpanded
                 layoutDirection: Qt.RightToLeft
                 spacing: 6
                 property int active: 1
